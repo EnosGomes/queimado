@@ -50,6 +50,7 @@
     <p class="pc"><b>Teclado 2:</b> setas andam, vírgula queima, ponto passa, M agarra, ponto e vírgula esquiva, Enter pula, Shift direito abaixa. No teclado numérico: 1, 2, 4, 3, 0 e 5.</p>
   </details>
   <button id="maisJogos" type="button" onclick="location.href='https://enosgomes.github.io/tito-games/'">Mais jogos no Tito Games</button>
+  <versao-tito jogo="queimado"></versao-tito>
 </section>
 
 <section id="times" hidden aria-labelledby="tTimes">
@@ -66,5 +67,6 @@
 <script type="module">
 import('./js/jogo.js').catch(e => { console.error(e); const c = document.getElementById('carregando'); if (c) c.textContent = 'O 3D não abriu neste aparelho. Atualize o navegador ou tente em outro.'; });
 </script>
+<script async src="https://enosgomes.github.io/tito-games/js/versao.js"></script>
 </body>
 </html>

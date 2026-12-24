@@ -56,3 +56,6 @@
 
 /* leva de volta ao portal Tito Games */
 #menu #maisJogos{flex:none;background:none;color:var(--giz);text-decoration:underline;text-underline-offset:4px;font-size:20px;min-height:44px;padding:0;text-align:left;align-self:flex-start;box-shadow:none}
+/* versão do jogo, contada pelo GitHub */
+#menu versao-tito{flex:none;font-size:17px;color:var(--giz)}
+#menu versao-tito:empty{display:none}
