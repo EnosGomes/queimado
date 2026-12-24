@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Queimado</title>
+<meta name="description" content="Queimado, o jogo de rua brasileiro em 3D, em português: dois times de 4, bola na mão, linha no meio e cemitério no fundo. De 1 a 4 jogadores no mesmo aparelho, com controles, teclado ou toque, e bots completando os times. Dois tempos de 5 minutos, doze crianças, roupas, cores de time, cinco tipos de bola e dois mapas: Rua 27 e o ginásio Castelinho. Também chamado de queimada, carimba, caçador ou dodgeball.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/estilo.css"><link rel="stylesheet" href="css/queimado.css">
+<script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js"}}</script>
+</head>
+<body data-fase="inicio">
+<canvas id="tela" tabindex="-1" aria-label="Quadra de queimado em 3D"></canvas>
+<p id="carregando">Riscando a quadra...</p>
+
+<div id="jogando" hidden>
+  <div id="placarBox"><div id="time0"><span></span><b id="pts0">0</b></div><div id="meio"><span id="relogio">5:00</span><span id="tempoN">1º tempo</span></div><div id="time1"><span></span><b id="pts1">0</b></div></div>
+  <div id="vivos0" class="vivos"></div><div id="vivos1" class="vivos"></div>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg></button>
+  <div id="nomes" aria-hidden="true"></div><div id="cargas" aria-hidden="true"></div><b id="posse" aria-hidden="true" hidden></b>
+  <p id="fala" role="status"></p>
+  <div id="ajuda" aria-hidden="true"></div>
+  <div id="toque" hidden><div id="alavanca" aria-hidden="true"><i></i></div><button id="bEsquiva" type="button" tabindex="-1">Esquivar</button><button id="bPassa" type="button" tabindex="-1">Agarrar</button><button id="bLanca" type="button" tabindex="-1">Queimar</button></div>
+</div>
+
+<section id="menu" hidden aria-labelledby="titulo">
+  <h1 id="titulo">Queimado</h1>
+  <p>4 contra 4. Levou bolada, vai para o cemitério.</p>
+  <p class="rot" id="rMapa">Onde</p><div id="mapas" role="group" aria-labelledby="rMapa"></div>
+  <p class="rot" id="rBola">Bola</p><div id="bolas" role="group" aria-labelledby="rBola"></div><p id="fraseBola" aria-live="polite"></p>
+  <p class="rot" id="rNivel">Bots rivais</p><div id="niveis" role="group" aria-labelledby="rNivel"></div>
+  <p class="rot" id="rVolta">Queimou do cemitério</p><div id="voltas" role="group" aria-labelledby="rVolta"></div>
+  <button id="montar" class="forte" type="button">Montar os times</button>
+  <details><summary>Como se joga</summary>
+    <ul>
+      <li><b>Queimar:</b> segure para dar força e solte. Soltou na faixa amarela da barra, a bolada sai perfeita. O direcional escolhe quem você mira e ainda entorta a bola no ar.</li>
+      <li><b>Agarrar:</b> aperte na hora em que a bola chega. Agarrou, não queima e a bola é sua. Cedo ou tarde demais, queimou.</li>
+      <li><b>Esquivar:</b> cambalhota para o lado que você aponta. No começo dela a bola passa direto.</li>
+      <li><b>Finta:</b> segurando a força, aperte esquivar. Quem cair na finta gasta a esquiva dele.</li>
+      <li><b>Passar:</b> com a bola na mão, o botão de agarrar vira passe. Vale passar para o cemitério.</li>
+      <li><b>Bola fria:</b> depois que quica no chão, não queima mais ninguém.</li>
+      <li><b>Cemitério:</b> quem foi queimado joga de lá, por trás do outro time.</li>
+      <li><b>Placar:</b> queimou os quatro, um ponto e começa outra rodada. Se o tempo acabar no meio, ganha o ponto quem tiver mais gente em campo. Empate vai para a bola de ouro: a primeira queimada decide.</li>
+      <li><b>Dez segundos:</b> time que segura a bola demais perde a posse.</li>
+    </ul>
+    <p><b>Controle:</b> analógico anda, X (□) ou R2 queima, A (✕) agarra e passa, B (○) esquiva, Start pausa.</p>
+    <p class="pc"><b>Teclado:</b> WASD anda, F queima, G agarra e passa, H esquiva. Quem joga sozinho também pode usar J, K e L.</p>
+    <p class="pc"><b>Teclado 2:</b> setas andam, vírgula queima, ponto agarra e passa, ponto e vírgula esquiva. No teclado numérico: 1, 2 e 3.</p>
+  </details>
+</section>
+
+<section id="times" hidden aria-labelledby="tTimes">
+  <h2 id="tTimes" class="so">Montar os times</h2>
+  <div id="ficha"><b id="fNome"></b><span id="fDom"></span><div id="fBarras"></div></div>
+  <div id="lados"><div id="lado0" class="lado"></div><div id="lado1" class="lado"></div></div>
+  <div class="vai"><p id="quemEntra"></p><button id="voltarMenu" type="button">Voltar</button><button id="comecar" class="forte" type="button">Começar</button></div>
+</section>
+
+<section id="pausa" class="cartaz" hidden aria-labelledby="tp"><h2 id="tp">Pausado</h2><p id="pausaTexto"></p><button id="voltar" class="forte" type="button">Continuar</button><button id="reiniciar" type="button">Recomeçar</button><button id="som" type="button">Desligar som</button><button id="sair" type="button">Sair da partida</button></section>
+<section id="intervalo" class="cartaz" hidden aria-labelledby="tInt"><h2 id="tInt">Intervalo</h2><div id="intPlacar" class="placarao"></div><p>Agora os times trocam de lado.</p><button id="segundo" class="forte" type="button">Segundo tempo</button></section>
+<section id="fim" class="cartaz" hidden aria-labelledby="fimTitulo"><h2 id="fimTitulo"></h2><div id="fimPlacar" class="placarao"></div><p id="fimTexto"></p><div id="fimTabela"></div><button id="deNovo" class="forte" type="button">Revanche</button><button id="trocar" type="button">Mudar os times</button><button id="fimMenu" type="button">Mapa e bola</button></section>
+<noscript><p>Ative o JavaScript do navegador para jogar.</p></noscript>
+<script type="module">
+import('./js/jogo.js').catch(e => { console.error(e); const c = document.getElementById('carregando'); if (c) c.textContent = 'O 3D não abriu neste aparelho. Atualize o navegador ou tente em outro.'; });
+</script>
+</body>
+</html>

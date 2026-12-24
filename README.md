@@ -1,0 +1,33 @@
+# Queimado
+
+Jogo de queimado em 3D, 4 contra 4, para 1 a 4 jogadores no mesmo aparelho. Bots completam os times.
+Dois mapas: Rua 27 e Castelinho.
+
+## Publicar no GitHub Pages
+
+1. Envie todos os arquivos desta pasta para a raiz do repositório (o `index.html` precisa ficar na raiz).
+2. No GitHub: Settings > Pages > Source: "Deploy from a branch", branch `main`, pasta `/ (root)`, Save.
+3. O endereço aparece na mesma página depois de um ou dois minutos.
+
+## Rodar no computador
+
+Abrir o `index.html` com dois cliques não funciona, porque o navegador bloqueia módulos em `file://`.
+Na pasta do jogo, rode `python3 -m http.server 8000` e abra http://localhost:8000
+
+## Controles
+
+| | Queimar (segure e solte) | Agarrar / passar | Esquivar |
+|---|---|---|---|
+| Controle | X (□) ou R2 | A (✕) | B (○) |
+| Teclado | F | G | H |
+| Teclado 2 | vírgula | ponto | ponto e vírgula |
+
+## Onde mexer
+
+- `js/turma.js`: crianças, roupas, cores, bolas e dificuldade dos bots
+- `js/partida.js`: regras, física e bots (sem desenho nem som)
+- `js/sala.js`: configuração da partida em JSON, base do futuro modo online
+- `js/controles.js`: controle, teclado e toque
+- `js/mapas/`: um arquivo por mapa; novos mapas entram na lista de `js/cenario.js`
+
+Usa [three.js](https://threejs.org) 0.160 (licença MIT), já incluído em `js/lib`.
