@@ -53,3 +53,6 @@
 @media(pointer:coarse){body:has(#toque:not([hidden])) #ajuda{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 96px);left:10px;transform:none;max-width:230px}}
 @media(max-width:900px){#ajuda{flex-wrap:wrap}#ajuda ul{gap:3px 9px;font-size:13px}}#fBarras{flex-wrap:wrap}
 @media(max-width:760px) and (orientation:portrait){#fBarras{gap:6px}#fBarras div{width:50px}}
+
+/* leva de volta ao portal Tito Games */
+#menu #maisJogos{flex:none;background:none;color:var(--giz);text-decoration:underline;text-underline-offset:4px;font-size:20px;min-height:44px;padding:0;text-align:left;align-self:flex-start;box-shadow:none}

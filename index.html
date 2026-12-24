@@ -49,6 +49,7 @@
     <p class="pc"><b>Teclado:</b> WASD anda, F queima, G passa, R agarra, H esquiva, Espaço pula, C ou Shift abaixa. Quem joga sozinho também pode usar J, K, I e L.</p>
     <p class="pc"><b>Teclado 2:</b> setas andam, vírgula queima, ponto passa, M agarra, ponto e vírgula esquiva, Enter pula, Shift direito abaixa. No teclado numérico: 1, 2, 4, 3, 0 e 5.</p>
   </details>
+  <button id="maisJogos" type="button" onclick="location.href='https://enosgomes.github.io/tito-games/'">Mais jogos no Tito Games</button>
 </section>
 
 <section id="times" hidden aria-labelledby="tTimes">
@@ -60,7 +61,7 @@
 
 <section id="pausa" class="cartaz" hidden aria-labelledby="tp"><h2 id="tp">Pausado</h2><p id="pausaTexto"></p><button id="voltar" class="forte" type="button">Continuar</button><button id="reiniciar" type="button">Recomeçar</button><button id="ajudar" type="button">Desligar ajuda na tela</button><button id="som" type="button">Desligar som</button><button id="sair" type="button">Sair da partida</button></section>
 <section id="intervalo" class="cartaz" hidden aria-labelledby="tInt"><h2 id="tInt">Intervalo</h2><div id="intPlacar" class="placarao"></div><p>Agora os times trocam de lado.</p><button id="segundo" class="forte" type="button">Segundo tempo</button></section>
-<section id="fim" class="cartaz" hidden aria-labelledby="fimTitulo"><h2 id="fimTitulo"></h2><div id="fimPlacar" class="placarao"></div><p id="fimTexto"></p><div id="fimTabela"></div><button id="deNovo" class="forte" type="button">Revanche</button><button id="trocar" type="button">Mudar os times</button><button id="fimMenu" type="button">Mapa e bola</button></section>
+<section id="fim" class="cartaz" hidden aria-labelledby="fimTitulo"><h2 id="fimTitulo"></h2><div id="fimPlacar" class="placarao"></div><p id="fimTexto"></p><div id="fimTabela"></div><button id="deNovo" class="forte" type="button">Revanche</button><button id="trocar" type="button">Mudar os times</button><button id="fimMenu" type="button">Mapa e bola</button><button type="button" onclick="location.href='https://enosgomes.github.io/tito-games/'">Mais jogos no Tito Games</button></section>
 <noscript><p>Ative o JavaScript do navegador para jogar.</p></noscript>
 <script type="module">
 import('./js/jogo.js').catch(e => { console.error(e); const c = document.getElementById('carregando'); if (c) c.textContent = 'O 3D não abriu neste aparelho. Atualize o navegador ou tente em outro.'; });
