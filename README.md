@@ -16,11 +16,13 @@ Na pasta do jogo, rode `python3 -m http.server 8000` e abra http://localhost:800
 
 ## Controles
 
-| | Queimar (segure e solte) | Agarrar / passar | Esquivar |
-|---|---|---|---|
-| Controle | X (□) ou R2 | A (✕) | B (○) |
-| Teclado | F | G | H |
-| Teclado 2 | vírgula | ponto | ponto e vírgula |
+| | Queimar (segure) | Passar | Agarrar | Esquivar | Pular | Abaixar |
+|---|---|---|---|---|---|---|
+| Controle | X (□) ou R2 | Y (△) | R1 | L1 | A (✕) | B (○) |
+| Teclado | F | G | R | H | Espaço | C ou Shift |
+| Teclado 2 | vírgula | ponto | M | ponto e vírgula | Enter | Shift direito |
+
+A ajuda na tela liga e desliga no menu de pausa. No celular e no tablet ela começa desligada.
 
 ## Onde mexer
 
