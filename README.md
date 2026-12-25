@@ -16,11 +16,11 @@ Na pasta do jogo, rode `python3 -m http.server 8000` e abra http://localhost:800
 
 ## Controles
 
-| | Queimar (segure) | Passar | Agarrar | Esquivar | Pular | Abaixar |
-|---|---|---|---|---|---|---|
-| Controle | X (□) ou R2 | Y (△) | R1 | L1 | A (✕) | B (○) |
-| Teclado | F | G | R | H | Espaço | C ou Shift |
-| Teclado 2 | vírgula | ponto | M | ponto e vírgula | Enter | Shift direito |
+| | Queimar (segure) | Passar | Agarrar | Esquivar | Pular | Abaixar | Zoar |
+|---|---|---|---|---|---|---|---|
+| Controle | X (□) ou R2 | Y (△) | R1 | L1 | A (✕) | B (○) | L2 |
+| Teclado | F | G | R | H | Espaço | C ou Shift | E |
+| Teclado 2 | vírgula | ponto | M | ponto e vírgula | Enter | Shift direito | N |
 
 O mouse joga junto com o Teclado 1. O cursor mira; o esquerdo queima (sem a bola, agarra), o direito passa (sem a bola, esquiva) e a rodinha pula.
 

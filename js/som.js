@@ -37,6 +37,8 @@ export const som = {
   /* ginásio: um murmúrio contínuo que sobe quando a jogada esquenta */
   ambiente(liga) { if (!ac) return; if (!liga) { amb?.s.stop(); amb = null; return; } if (amb) return; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = ruido; s.loop = true; f.type = 'bandpass'; f.frequency.value = 620; f.Q.value = .6; g.gain.value = .035; s.connect(f).connect(g).connect(saida); s.start(); amb = { s, g }; },
   sobe(v = .12, dur = 1.4) { if (!amb) return; const t = ac.currentTime, p = amb.g.gain; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + .12); p.exponentialRampToValueAtTime(.035, t + dur); },
+  /* o "nhe-nhe-nhe" de criança provocando */
+  zoa(pan = 0, tom = 1) { [[392, 0, .2], [392, .24, .2], [330, .48, .22], [440, .74, .24], [392, 1.02, .2], [330, 1.26, .36]].forEach(([f, em, d]) => { this.nota(f * tom * 1.5, f * tom * 1.46, d, .1, 'triangle', pan, em); this.nota(f * tom * 3, f * tom * 2.95, d * .8, .022, 'square', pan, em); }); },
   bolada(f, pan = 0) { this.chiado(1500, .07, .6 + f * .3, pan); this.nota(240, 70, .16, .5, 'sine', pan); this.chiado(420, .12, .4, pan, .015); },
   agarrou(pan = 0) { this.chiado(800, .06, .5, pan); this.nota(180, 120, .08, .35, 'sine', pan); this.nota(620, 930, .12, .13, 'triangle', pan, .05); },
   mae() { this.nota(700, 880, .3, .16, 'triangle'); this.nota(880, 560, .6, .16, 'triangle', 0, .32); }

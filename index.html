@@ -21,10 +21,10 @@
   <div id="placarBox"><div id="time0"><span></span><b id="pts0">0</b></div><div id="meio"><span id="relogio">5:00</span><span id="tempoN">1º tempo</span></div><div id="time1"><span></span><b id="pts1">0</b></div></div>
   <div id="vivos0" class="vivos"></div><div id="vivos1" class="vivos"></div>
   <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg></button>
-  <div id="nomes" aria-hidden="true"></div><div id="cargas" aria-hidden="true"></div><div id="folegos" aria-hidden="true"></div><div id="dicas" aria-hidden="true"></div><b id="posse" aria-hidden="true" hidden></b>
+  <div id="nomes" aria-hidden="true"></div><div id="cargas" aria-hidden="true"></div><div id="folegos" aria-hidden="true"></div><div id="dicas" aria-hidden="true"></div><div id="zoas" aria-hidden="true"></div><b id="posse" aria-hidden="true" hidden></b>
   <p id="fala" role="status"></p>
   <div id="ajuda" aria-hidden="true"></div>
-  <div id="toque" hidden><div id="alavanca" aria-hidden="true"><i></i></div><button id="bAgarra" type="button" tabindex="-1">Agarrar</button><button id="bPula" type="button" tabindex="-1">Pular</button><button id="bAbaixa" type="button" tabindex="-1">Abaixar</button><button id="bEsquiva" type="button" tabindex="-1">Esquivar</button><button id="bPassa" type="button" tabindex="-1">Passar</button><button id="bLanca" type="button" tabindex="-1">Queimar</button></div>
+  <div id="toque" hidden><div id="alavanca" aria-hidden="true"><i></i></div><button id="bZoa" type="button" tabindex="-1">Zoar</button><button id="bAgarra" type="button" tabindex="-1">Agarrar</button><button id="bPula" type="button" tabindex="-1">Pular</button><button id="bAbaixa" type="button" tabindex="-1">Abaixar</button><button id="bEsquiva" type="button" tabindex="-1">Esquivar</button><button id="bPassa" type="button" tabindex="-1">Passar</button><button id="bLanca" type="button" tabindex="-1">Queimar</button></div>
 </div>
 
 <section id="menu" hidden aria-labelledby="titulo">
@@ -44,6 +44,7 @@
       <li><b>Pular e abaixar:</b> bola baixa passa por baixo de quem pula; bola alta passa por cima de quem se abaixa.</li>
       <li><b>Altura da bolada:</b> em pé ela sai alta, abaixado sai rasteira, e no meio do pulo sai mais forte.</li>
       <li><b>Cansaço:</b> correr, pular e mergulhar gastam fôlego. Sem fôlego você fica lento e a bola sai fraca. Parado ou abaixado, recupera.</li>
+      <li><b>Zoar:</b> sem a bola, segure o botão. A criança corre até a linha inimiga e faz lero-lero na cara deles. Os bots ficam com raiva, miram em você e erram mais. Solte para fugir.</li>
       <li><b>Finta:</b> segurando a força, aperte esquivar. Quem cair na finta gasta a esquiva dele.</li>
       <li><b>Passar:</b> tem botão próprio. Vale passar para quem está nos Queimados.</li>
       <li><b>Bola fria:</b> depois que quica no chão, não queima mais ninguém.</li>
@@ -51,10 +52,10 @@
       <li><b>Placar:</b> queimou os quatro, um ponto e começa outra rodada. Se o tempo acabar no meio, ganha o ponto quem tiver mais gente em campo. Empate vai para a bola de ouro: a primeira queimada decide.</li>
       <li><b>Dez segundos:</b> time que segura a bola demais perde a posse.</li>
     </ul>
-    <p><b>Controle:</b> analógico anda, X (□) ou R2 queima, Y (△) passa, R1 agarra, L1 esquiva, A (✕) pula, B (○) abaixa, Start pausa.</p>
-    <p class="pc"><b>Teclado:</b> WASD anda, F queima, G passa, R agarra, H esquiva, Espaço pula, C ou Shift abaixa. Quem joga sozinho também pode usar J, K, I e L.</p>
+    <p><b>Controle:</b> analógico anda, X (□) ou R2 queima, Y (△) passa, R1 agarra, L1 esquiva, A (✕) pula, B (○) abaixa, L2 zoa, Start pausa.</p>
+    <p class="pc"><b>Teclado:</b> WASD anda, F queima, G passa, R agarra, H esquiva, Espaço pula, C ou Shift abaixa, E zoa. Quem joga sozinho também pode usar J, K, I, L e U.</p>
     <p class="pc"><b>Mouse:</b> joga junto com o teclado. O cursor aponta a mira; o botão esquerdo queima (sem a bola, agarra), o direito passa (sem a bola, esquiva) e a rodinha pula.</p>
-    <p class="pc"><b>Teclado 2:</b> setas andam, vírgula queima, ponto passa, M agarra, ponto e vírgula esquiva, Enter pula, Shift direito abaixa. No teclado numérico: 1, 2, 4, 3, 0 e 5.</p>
+    <p class="pc"><b>Teclado 2:</b> setas andam, vírgula queima, ponto passa, M agarra, ponto e vírgula esquiva, Enter pula, Shift direito abaixa, N zoa. No teclado numérico: 1, 2, 4, 3, 0, 5 e 6.</p>
   </details>
 </section>
 
