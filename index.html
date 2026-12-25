@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>Queimado</title>
-<meta name="description" content="Queimado, o jogo de rua brasileiro em 3D, em português: dois times de 4, bola na mão, linha no meio e a área dos Queimados no fundo. De 1 a 4 jogadores no mesmo aparelho, com controles, teclado ou toque, e bots completando os times. Dois tempos de 5 minutos, doze crianças, roupas, cores de time, seis tipos de bola e dois mapas: Rua 27 e o ginásio Castelinho. Também chamado de queimada, carimba, caçador ou dodgeball.">
+<meta name="description" content="Queimado, o jogo de rua brasileiro em 3D, em português: dois times de 4, bola na mão, linha no meio e a área dos Queimados no fundo. De 1 a 4 jogadores no mesmo aparelho, com controles, teclado e mouse ou toque, e bots completando os times. Dois tempos de 5 minutos, doze crianças, roupas, cores de time, seis tipos de bola e dois mapas: Rua 27 e o ginásio Castelinho. Também chamado de queimada, carimba, caçador ou dodgeball.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="css/estilo.css"><link rel="stylesheet" href="css/queimado.css">
 <script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js"}}</script>
 </head>
 <body data-fase="inicio">
 <canvas id="tela" tabindex="-1" aria-label="Quadra de queimado em 3D"></canvas>
-<p id="carregando">Riscando a quadra...</p>
+<div id="carregando" role="status" aria-label="Carregando o jogo">
+  <p class="cgNome">Queimado</p>
+  <div class="cgCena" aria-hidden="true"><i class="cgLinha"></i><svg class="cgKid esq" viewBox="0 0 80 120" aria-hidden="true"><ellipse cx="40" cy="115" rx="26" ry="4" fill="#1c1128" opacity=".5"/><g class="cgCorpo"><path d="M32 82v26M48 82v26" stroke="#b97a50" stroke-width="11" stroke-linecap="round"/><path d="M26 72h28v16H26z" fill="#fff6e2"/><rect x="23" y="46" width="34" height="32" rx="12" fill="#e0342c"/><path d="M27 54L14 70" stroke="#b97a50" stroke-width="9" stroke-linecap="round"/><g class="cgBraco"><path d="M53 54L68 66" stroke="#b97a50" stroke-width="9" stroke-linecap="round"/></g><circle cx="40" cy="27" r="21" fill="#b97a50"/><path d="M18 25a22 22 0 0 1 44 0c-6-8-12-9-22-9s-16 1-22 9z" fill="#2a1a14"/><circle cx="42" cy="28" r="2.8" fill="#1d1412"/><circle cx="54" cy="28" r="2.8" fill="#1d1412"/><path d="M43 37q5 4 10 0" stroke="#7c2f2a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg><svg class="cgKid dir" viewBox="0 0 80 120" aria-hidden="true"><ellipse cx="40" cy="115" rx="26" ry="4" fill="#1c1128" opacity=".5"/><g class="cgCorpo"><path d="M32 82v26M48 82v26" stroke="#5f3b28" stroke-width="11" stroke-linecap="round"/><path d="M26 72h28v16H26z" fill="#fff6e2"/><rect x="23" y="46" width="34" height="32" rx="12" fill="#1f5fd0"/><path d="M27 54L14 70" stroke="#5f3b28" stroke-width="9" stroke-linecap="round"/><g class="cgBraco"><path d="M53 54L68 66" stroke="#5f3b28" stroke-width="9" stroke-linecap="round"/></g><circle cx="40" cy="27" r="21" fill="#5f3b28"/><path d="M18 25a22 22 0 0 1 44 0c-6-8-12-9-22-9s-16 1-22 9z" fill="#18100c"/><circle cx="42" cy="28" r="2.8" fill="#1d1412"/><circle cx="54" cy="28" r="2.8" fill="#1d1412"/><path d="M43 37q5 4 10 0" stroke="#7c2f2a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg><div class="cgVai"><div class="cgPula"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><path d="M20 20Q8 18 5 10M20 20q9-8 6-17M20 20q3 11 15 10" stroke="#1f5fd0" stroke-width="4.5" fill="none"/></svg></div></div></div>
+  <div class="cgTrilho" aria-hidden="true"><div id="cargaBarra"></div><div id="cargaBola"><svg viewBox="0 0 60 44"><path d="M40 22C26 4 20 16 4 8c8 8-2 10 0 16 2 8 8 6 6 14 12-2 22 2 30-6z" fill="#ff6a1a"/><path d="M40 24C30 14 24 20 13 18c5 5 0 8 4 13 8 0 15 2 23-3z" fill="#ffc93c"/><circle cx="42" cy="24" r="14" fill="#f3e2bd"/><path d="M30 28q6-6 12-2t13-3q-2 14-13 14-9 0-12-9z" fill="#4a260f"/></svg></div></div>
+  <p id="cargaTexto">Riscando a quadra...</p><p id="cargaDica"></p>
+</div>
 
 <div id="jogando" hidden>
   <div id="placarBox"><div id="time0"><span></span><b id="pts0">0</b></div><div id="meio"><span id="relogio">5:00</span><span id="tempoN">1º tempo</span></div><div id="time1"><span></span><b id="pts1">0</b></div></div>
@@ -30,6 +35,7 @@
   <p class="rot" id="rNivel">Bots rivais</p><div id="niveis" role="group" aria-labelledby="rNivel"></div>
   <p class="rot" id="rVolta">Quem está nos Queimados e acerta</p><div id="voltas" role="group" aria-labelledby="rVolta"></div>
   <button id="montar" class="forte" type="button">Montar os times</button>
+  <button id="somMenu" type="button" data-abre="sons">Som</button>
   <details><summary>Como se joga</summary>
     <ul>
       <li><b>Queimar:</b> segure para dar força e solte. Soltou na faixa amarela da barra, a bolada sai perfeita. O direcional escolhe quem você mira e ainda entorta a bola no ar.</li>
@@ -41,16 +47,15 @@
       <li><b>Finta:</b> segurando a força, aperte esquivar. Quem cair na finta gasta a esquiva dele.</li>
       <li><b>Passar:</b> tem botão próprio. Vale passar para quem está nos Queimados.</li>
       <li><b>Bola fria:</b> depois que quica no chão, não queima mais ninguém.</li>
-      <li><b>Queimados:</b> é a área no fundo, atrás do outro time. Quem levou bolada joga de lá.</li>
+      <li><b>Queimados:</b> é a área no fundo, atrás do outro time. Quem leva bolada vai para lá com a bola na mão, e o jogo e o relógio esperam. Quando chega, vale de novo: se queimar alguém, sai de lá.</li>
       <li><b>Placar:</b> queimou os quatro, um ponto e começa outra rodada. Se o tempo acabar no meio, ganha o ponto quem tiver mais gente em campo. Empate vai para a bola de ouro: a primeira queimada decide.</li>
       <li><b>Dez segundos:</b> time que segura a bola demais perde a posse.</li>
     </ul>
     <p><b>Controle:</b> analógico anda, X (□) ou R2 queima, Y (△) passa, R1 agarra, L1 esquiva, A (✕) pula, B (○) abaixa, Start pausa.</p>
     <p class="pc"><b>Teclado:</b> WASD anda, F queima, G passa, R agarra, H esquiva, Espaço pula, C ou Shift abaixa. Quem joga sozinho também pode usar J, K, I e L.</p>
+    <p class="pc"><b>Mouse:</b> joga junto com o teclado. O cursor aponta a mira; o botão esquerdo queima (sem a bola, agarra), o direito passa (sem a bola, esquiva) e a rodinha pula.</p>
     <p class="pc"><b>Teclado 2:</b> setas andam, vírgula queima, ponto passa, M agarra, ponto e vírgula esquiva, Enter pula, Shift direito abaixa. No teclado numérico: 1, 2, 4, 3, 0 e 5.</p>
   </details>
-  <button id="maisJogos" type="button" onclick="location.href='https://enosgomes.github.io/tito-games/'">Mais jogos no Tito Games</button>
-  <versao-tito jogo="queimado"></versao-tito>
 </section>
 
 <section id="times" hidden aria-labelledby="tTimes">
@@ -60,13 +65,24 @@
   <div class="vai"><p id="quemEntra"></p><button id="voltarMenu" type="button">Voltar</button><button id="comecar" class="forte" type="button">Começar</button></div>
 </section>
 
-<section id="pausa" class="cartaz" hidden aria-labelledby="tp"><h2 id="tp">Pausado</h2><p id="pausaTexto"></p><button id="voltar" class="forte" type="button">Continuar</button><button id="reiniciar" type="button">Recomeçar</button><button id="ajudar" type="button">Desligar ajuda na tela</button><button id="som" type="button">Desligar som</button><button id="sair" type="button">Sair da partida</button></section>
+<section id="pausa" class="cartaz" hidden aria-labelledby="tp"><h2 id="tp">Pausado</h2><p id="pausaTexto"></p><button id="voltar" class="forte" type="button">Continuar</button><div class="dupla"><button type="button" data-abre="camera">Câmera</button><button type="button" data-abre="sons">Som</button></div><button type="button" data-abre="aparelhos">Trocar teclado e controle</button><button id="ajudar" type="button">Desligar ajuda na tela</button><button id="reiniciar" type="button">Recomeçar</button><button id="sair" type="button">Sair da partida</button></section>
+<section id="camera" class="cartaz canto" hidden aria-labelledby="tCam"><h2 id="tCam">Câmera</h2>
+  <div class="ajuste"><label for="eixo">Eixo</label><output id="eixoV" for="eixo"></output><input id="eixo" type="range" min="-180" max="180" step="15"></div>
+  <div class="ajuste"><label for="incl">Inclinação</label><output id="inclV" for="incl"></output><input id="incl" type="range" min="28" max="86" step="2"></div>
+  <p class="rot" id="rZoom">Zoom</p><div id="zooms" role="group" aria-labelledby="rZoom"></div>
+  <p class="miudo">No jogo, V no teclado ou Select no controle troca o zoom.</p>
+  <div class="dupla"><button id="camPadrao" type="button">Padrão</button><button class="forte" type="button" data-volta>Pronto</button></div></section>
+<section id="sons" class="cartaz" hidden aria-labelledby="tSom"><h2 id="tSom">Som</h2>
+  <div class="ajuste"><label for="efeitos">Efeitos</label><output id="efeitosV" for="efeitos"></output><input id="efeitos" type="range" min="0" max="100" step="5"><button id="comEfeitos" type="button" aria-label="Efeitos"></button></div>
+  <div class="ajuste"><label for="musica">Música</label><output id="musicaV" for="musica"></output><input id="musica" type="range" min="0" max="100" step="5"><button id="comMusica" type="button" aria-label="Música"></button></div>
+  <div class="dupla"><button id="tudo" type="button"></button><button class="forte" type="button" data-volta>Pronto</button></div></section>
+<section id="aparelhos" class="cartaz" hidden aria-labelledby="tAp"><h2 id="tAp">Controles</h2><p>Escolha com o que cada um joga.</p><div id="aparelhosL"></div><p id="aparelhosN" class="miudo" aria-live="polite"></p><button class="forte" type="button" data-volta>Pronto</button></section>
 <section id="intervalo" class="cartaz" hidden aria-labelledby="tInt"><h2 id="tInt">Intervalo</h2><div id="intPlacar" class="placarao"></div><p>Agora os times trocam de lado.</p><button id="segundo" class="forte" type="button">Segundo tempo</button></section>
-<section id="fim" class="cartaz" hidden aria-labelledby="fimTitulo"><h2 id="fimTitulo"></h2><div id="fimPlacar" class="placarao"></div><p id="fimTexto"></p><div id="fimTabela"></div><button id="deNovo" class="forte" type="button">Revanche</button><button id="trocar" type="button">Mudar os times</button><button id="fimMenu" type="button">Mapa e bola</button><button type="button" onclick="location.href='https://enosgomes.github.io/tito-games/'">Mais jogos no Tito Games</button></section>
+<section id="fim" class="cartaz" hidden aria-labelledby="fimTitulo"><h2 id="fimTitulo"></h2><div id="fimPlacar" class="placarao"></div><p id="fimTexto"></p><div id="fimTabela"></div><button id="deNovo" class="forte" type="button">Revanche</button><button id="trocar" type="button">Mudar os times</button><button id="fimMenu" type="button">Mapa e bola</button></section>
 <noscript><p>Ative o JavaScript do navegador para jogar.</p></noscript>
 <script type="module">
-import('./js/jogo.js').catch(e => { console.error(e); const c = document.getElementById('carregando'); if (c) c.textContent = 'O 3D não abriu neste aparelho. Atualize o navegador ou tente em outro.'; });
+const vai = p => { document.getElementById('cargaBarra').style.transform = `scaleX(${p})`; document.getElementById('cargaBola').style.transform = `translateX(${p * 100}%)`; };
+vai(.12); import('three').then(() => { vai(.5); return import('./js/jogo.js'); }).catch(e => { console.error(e); const c = document.getElementById('cargaTexto'); c.closest('#carregando').hidden = false; c.textContent = 'O 3D não abriu neste aparelho. Atualize o navegador ou tente em outro.'; });
 </script>
-<script async src="https://enosgomes.github.io/tito-games/js/versao.js"></script>
 </body>
 </html>

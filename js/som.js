@@ -1,8 +1,12 @@
 /* SOM: tudo feito na hora, sem arquivos. pan de -1 (esquerda) a 1 (direita). */
-let ac, saida, ruido, amb = null, mudo = false;
+import { musica } from './musica.js';
+let ac, saida, trilha, ruido, amb = null, cfg = { efeitos: 80, musica: 50, comEfeitos: true, comMusica: true };
+const vE = () => cfg.comEfeitos ? (cfg.efeitos / 100) ** 1.5 * .98 : 0, vM = () => cfg.comMusica ? (cfg.musica / 100) ** 1.5 * .9 : 0;
 export const som = {
-  liga() { if (ac) { ac.resume?.(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); saida = ac.createGain(); saida.gain.value = mudo ? 0 : .7; saida.connect(ac.destination); ruido = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = ruido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch { ac = null; } },
-  mudo(v) { mudo = v; if (ac) saida.gain.value = v ? 0 : .7; },
+  liga() { if (ac) { if (!document.hidden) ac.resume?.(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); const fim = ac.createDynamicsCompressor(); fim.connect(ac.destination); saida = ac.createGain(); trilha = ac.createGain(); saida.gain.value = vE(); trilha.gain.value = vM(); saida.connect(fim); trilha.connect(fim); ruido = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = ruido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; musica.comeca(ac, trilha, ruido); document.addEventListener('visibilitychange', () => { document.hidden ? ac.suspend() : ac.resume(); }); } catch { ac = null; } },
+  /* efeitos e música têm volume e chave próprios */
+  ajusta(c) { cfg = c; if (!ac) return; saida.gain.setTargetAtTime(vE(), ac.currentTime, .03); trilha.gain.setTargetAtTime(vM(), ac.currentTime, .03); },
+  pressa(v) { musica.pressa(v); },
   nota(f0, f1, dur, vol = .2, tipo = 'sine', pan = 0, em = 0) { if (!ac) return; const t = ac.currentTime + em, o = ac.createOscillator(), g = ac.createGain(), p = ac.createStereoPanner(); o.type = tipo; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur); p.pan.value = pan; o.connect(g).connect(p).connect(saida); o.start(t); o.stop(t + dur + .02); },
   chiado(freq, dur, vol, pan = 0, em = 0) { if (!ac) return; const t = ac.currentTime + em, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), p = ac.createStereoPanner(); s.buffer = ruido; f.type = 'bandpass'; f.frequency.value = freq; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); p.pan.value = pan; s.connect(f).connect(g).connect(p).connect(saida); s.start(t, Math.random() * .7); s.stop(t + dur); },
   passo(vol, pan) { this.chiado(300 + Math.random() * 150, .08, vol, pan); },

@@ -13,11 +13,14 @@ export class Cenario {
   constructor(mapa, cena) {
     semear(1234); this.mapa = mapa; const G = this.grupo = new THREE.Group(); cena.add(G); const m = new Molde(), mt = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, shadowSide: THREE.FrontSide }), nada = () => {};
     for (const [nome, x, z, giro = 0, op = {}] of mapa.pecas) { m.m.makeRotationY(giro * Math.PI / 180).setPosition(x, 0, z); PECAS[nome](m, op, { solta: nada, bloco: nada, esconde: nada, copa: f => f(m), porta: p => { if (p.ripas) return; m.caixa(p.cor, p.x, p.h / 2, p.z, p.w, p.h, .1); for (const y of [.55, 1.55]) m.caixa('#6f3f24', p.x, y, p.z + .05, p.w * .66, .75, .04); } }); }
-    m.m.identity(); const liso = (t, x, y, z, w, h, transp) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: !!transp })); p.position.set(x, y, z); G.add(p); return p; };
-    mapa.constroi?.(m, { letreiro: (t, x, y, z, w, h) => { m.caixa('#8e2f4c', x, y, z - .15, w + .5, h + .3, .2); liso(texto(t, '#ffc93c', '', w, h), x, y, z, w, h, true); }, placa: (t, cor, x, y, z, w, h) => { m.caixa('#40305c', x, y, z - .08, w + .04, h, .12); liso(texto(t, '#fff', cor, w - .08, h), x, y, z, w - .08, h); } });
-    if (mapa.fundo === 'cidade') this.cidade(m); this.redes(m); G.add(m.malha(mt));
+    const paredes = this.paredes = {}, parede = n => (paredes[n] = { m: new Molde(), g: new THREE.Group() }).m;
+    m.m.identity(); const liso = (t, x, y, z, w, h, transp) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: !!transp })); p.position.set(x, y, z); (z < -15 && paredes.norte ? paredes.norte.g : G).add(p); return p; };
+    mapa.constroi?.(m, { parede, letreiro: (t, x, y, z, w, h) => { paredes.norte.m.caixa('#8e2f4c', x, y, z - .15, w + .5, h + .3, .2); liso(texto(t, '#ffc93c', '', w, h), x, y, z, w, h, true); }, placa: (t, cor, x, y, z, w, h) => { m.caixa('#40305c', x, y, z - .08, w + .04, h, .12); liso(texto(t, '#fff', cor, w - .08, h), x, y, z, w - .08, h); } });
+    if (mapa.fundo === 'cidade') this.cidade(m); this.redes(m); G.add(m.malha(mt)); for (const n in paredes) { paredes[n].g.add(paredes[n].m.malha(mt)); G.add(paredes[n].g); }
     const [W, D] = mapa.tamanho, ch = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshLambertMaterial({ map: pintarChao(mapa) })); ch.rotation.x = -Math.PI / 2; ch.receiveShadow = true; G.add(ch);
     const lg = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: mapa.corChao })); lg.rotation.x = -Math.PI / 2; lg.position.y = -.05; G.add(lg);
+    /* o que fica entre a câmera e a quadra é cortado: casa e parede não tapam o jogo */
+    this.corte = [new THREE.Plane(), new THREE.Plane(), new THREE.Plane(new THREE.Vector3(0, -1, 0), 1.9)]; G.traverse(o => { if (o.material && o !== ch && o !== lg) { o.material.clippingPlanes = this.corte; o.material.clipIntersection = true; } });
     this.gente(mapa.torcida()); if (mapa.fundo === 'ginasio') this.placarLuz(liso);
   }
   cidade(m) { const [W, D] = this.mapa.tamanho, cores = ['#e8788a', '#f0b63c', '#3f9fb5', '#f3ead6', '#8fbf6a', '#e06a3a', '#7d8fd0'], fila = (x, z, w, r) => { m.m.makeRotationY(r).setPosition(x, 0, z); m.caixa('#d9b792', 0, 1.1, 0, w, 2.2, .3); m.caixa('#9c6f52', 0, 2.24, 0, w, .12, .45); }; fila(0, -D / 2, W, 0); m.m.identity();
@@ -37,10 +40,16 @@ export class Cenario {
   }
   /* esq e dir: as cores dos times de cada lado da quadra */
   pinta(esq, dir) { const c = new THREE.Color(), soltas = ['#ffd23f', '#f4f0e4', '#4ab3e0', '#ff7aa2', '#5fae4a', '#f07d1f', '#8f80bb']; this.povo.forEach((p, i) => { p.lado = p.x < 0 ? 0 : 1; this.corpo.setColorAt(i, c.set(p.meu ? (p.lado ? dir : esq).camisa : soltas[i % 7])); }); this.corpo.instanceColor.needsUpdate = true; for (const b of this.bandeiras) b.pano.material.color.set((b.x < 0 ? esq : dir).camisa); }
+  /* a: eixo da câmera; incl: inclinação. Some só o que passa da linha de visão até a beira da quadra */
+  abre(a, incl) {
+    const k = a.toFixed(3) + incl.toFixed(3); if (k === this.visto) return; this.visto = k; const hx = Math.sin(a), hz = Math.cos(a), E = Math.abs(hx) * 14.3 + Math.abs(hz) * 6.7, r = Math.tan(Math.min(1.42, incl + .14)); this.corte[0].normal.set(-hx, 0, -hz); this.corte[0].constant = E; const n = Math.hypot(r, 1); this.corte[1].normal.set(hx * r / n, -1 / n, hz * r / n); this.corte[1].constant = -E * r / n;
+    const P = this.paredes; if (P.norte) { P.norte.g.visible = hz > -.2; P.leste.g.visible = hx < .3; P.oeste.g.visible = hx > -.3; }
+    for (const p of this.povo) { const d = p.x * hx + p.z * hz - E; p.some = d > 0 && p.y + 1.4 > d * r && p.y > .5; } for (const b of this.bandeiras) { const d = b.g.position.x * hx + b.g.position.z * hz - E; b.g.visible = !(d > 0 && b.g.position.y + 3 > d * r); }
+  }
   vibra(lado, t = 2) { if (lado === 2) this.festa = [t, t]; else this.festa[lado] = Math.max(this.festa[lado], t); }
   anima(dt, calmo) {
     this.t += dt; this.festa = this.festa.map(v => Math.max(0, v - dt)); const L = [this.corpo, this.pernas, this.cabeca, this.cabelo, this.bracos].map(k => k.instanceMatrix.array), t = this.t;
-    this.povo.forEach((p, i) => { const f = Math.min(1, this.festa[p.lado || 0]), s = calmo ? 0 : f > 0 ? Math.abs(Math.sin(t * 8 * p.v + p.f)) * .3 * f : Math.abs(Math.sin(t * 1.6 * p.v + p.f)) * .03, y = p.y + s, k = i * 16 + 13; for (let j = 0; j < 4; j++) L[j][k] = y; L[4][k] = f > .1 && p.a > .85 ? y : -60; }); for (const k of [this.corpo, this.pernas, this.cabeca, this.cabelo, this.bracos]) k.instanceMatrix.needsUpdate = true;
+    this.povo.forEach((p, i) => { const f = Math.min(1, this.festa[p.lado || 0]), s = calmo ? 0 : f > 0 ? Math.abs(Math.sin(t * 8 * p.v + p.f)) * .3 * f : Math.abs(Math.sin(t * 1.6 * p.v + p.f)) * .03, y = p.some ? -60 : p.y + s, k = i * 16 + 13; for (let j = 0; j < 4; j++) L[j][k] = y; L[4][k] = f > .1 && p.a > .85 ? y : -60; }); for (const k of [this.corpo, this.pernas, this.cabeca, this.cabelo, this.bracos]) k.instanceMatrix.needsUpdate = true;
     for (const b of this.bandeiras) { b.g.rotation.z = Math.sin(t * 2 + b.x) * .28; const a = b.pano.geometry.attributes.position; for (let i = 0; i < a.count; i++) a.setZ(i, Math.sin(a.getX(i) * 3 - t * 7) * .12 * a.getX(i)); a.needsUpdate = true; }
   }
   placarLuz(liso) { const c = document.createElement('canvas'); c.width = 512; c.height = 176; this.lousa = c; this.lousaT = new THREE.CanvasTexture(c); this.lousaT.colorSpace = THREE.SRGBColorSpace; liso(this.lousaT, 0, 7.05, -15.6, 8.2, 2.8); }
