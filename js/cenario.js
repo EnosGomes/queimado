@@ -23,7 +23,8 @@ export class Cenario {
     const lg = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: mapa.corChao })); lg.rotation.x = -Math.PI / 2; lg.position.y = -.05; G.add(lg);
     /* o que fica entre a câmera e a quadra é cortado: casa e parede não tapam o jogo */
     this.corte = [new THREE.Plane(), new THREE.Plane(), new THREE.Plane(new THREE.Vector3(0, -1, 0), 1.9)]; G.traverse(o => { if (o.material && o !== ch && o !== lg) { o.material.clippingPlanes = this.corte; o.material.clipIntersection = true; } });
-    this.gente(mapa.torcida()); if (mapa.fundo === 'ginasio') this.placarLuz(liso);
+    this.corteP = [new THREE.Plane(), new THREE.Plane(new THREE.Vector3(0, -1, 0), .15)]; /* só na tela dividida: a torcida que ficaria na frente da câmera */
+    this.gente(mapa.torcida()); for (const k of [this.corpo, this.pernas, this.cabeca, this.cabelo, this.bracos]) { k.material.clippingPlanes = this.corteP; k.material.clipIntersection = true; } if (mapa.fundo === 'ginasio') this.placarLuz(liso);
   }
   cidade(m) { const [W, D] = this.mapa.tamanho, cores = ['#e8788a', '#f0b63c', '#3f9fb5', '#f3ead6', '#8fbf6a', '#e06a3a', '#7d8fd0'], fila = (x, z, w, r) => { m.m.makeRotationY(r).setPosition(x, 0, z); m.caixa('#d9b792', 0, 1.1, 0, w, 2.2, .3); m.caixa('#9c6f52', 0, 2.24, 0, w, .12, .45); }; fila(0, -D / 2, W, 0); m.m.identity();
     for (let i = 0; i < 64; i++) { const a = i / 64 * 6.283, r = (i % 2 ? 9 : 21) + sorte() * 5, ex = Math.cos(a), ez = Math.sin(a), f = Math.min((W / 2 + r) / Math.abs(ex || 1e-6), (D / 2 + r) / Math.abs(ez || 1e-6)), x = ex * f, z = ez * f; if (z > 6) continue; /* a câmera mora desse lado */
@@ -43,8 +44,10 @@ export class Cenario {
   /* esq e dir: as cores dos times de cada lado da quadra */
   pinta(esq, dir) { const c = new THREE.Color(), soltas = ['#ffd23f', '#f4f0e4', '#4ab3e0', '#ff7aa2', '#5fae4a', '#f07d1f', '#8f80bb']; this.povo.forEach((p, i) => { p.lado = p.x < 0 ? 0 : 1; this.corpo.setColorAt(i, c.set(p.meu ? (p.lado ? dir : esq).camisa : soltas[i % 7])); }); this.corpo.instanceColor.needsUpdate = true; for (const b of this.bandeiras) b.pano.material.color.set((b.x < 0 ? esq : dir).camisa); }
   /* a: eixo da câmera; incl: inclinação. Some só o que passa da linha de visão até a beira da quadra */
-  abre(a, incl) {
-    const k = a.toFixed(3) + incl.toFixed(3); if (k === this.visto) return; this.visto = k; const hx = Math.sin(a), hz = Math.cos(a), E = Math.abs(hx) * 14.3 + Math.abs(hz) * 6.7, r = Math.tan(Math.min(1.42, incl + .14)); this.corte[0].normal.set(-hx, 0, -hz); this.corte[0].constant = E; const n = Math.hypot(r, 1); this.corte[1].normal.set(hx * r / n, -1 / n, hz * r / n); this.corte[1].constant = -E * r / n;
+  abre(a, incl, perto = null) {
+    /* perto: na tela dividida a câmera fica atrás do jogador; some todo o cenário que estiver entre os dois, medido na direção da câmera */
+    if (perto !== null) { this.visto = ''; const hx = Math.sin(a), hz = Math.cos(a); for (const c of [this.corte[0], this.corte[1], this.corteP[0]]) { c.normal.set(-hx, 0, -hz); c.constant = perto; } this.corte[2].constant = .15; const P = this.paredes; if (P.norte) { P.norte.g.visible = hz > -.2; P.leste.g.visible = hx < .3; P.oeste.g.visible = hx > -.3; } if (!this.inteira) { this.inteira = true; for (const p of this.povo) p.some = false; } for (const b of this.bandeiras) b.g.visible = b.g.position.x * hx + b.g.position.z * hz < perto; return; }
+    const k = a.toFixed(3) + incl.toFixed(3); if (k === this.visto) return; this.visto = k; this.inteira = false; this.corte[2].constant = 1.9; this.corteP[0].constant = 1e6; const hx = Math.sin(a), hz = Math.cos(a), E = Math.abs(hx) * 14.3 + Math.abs(hz) * 6.7, r = Math.tan(Math.min(1.42, incl + .14)); this.corte[0].normal.set(-hx, 0, -hz); this.corte[0].constant = E; const n = Math.hypot(r, 1); this.corte[1].normal.set(hx * r / n, -1 / n, hz * r / n); this.corte[1].constant = -E * r / n;
     const P = this.paredes; if (P.norte) { P.norte.g.visible = hz > -.2; P.leste.g.visible = hx < .3; P.oeste.g.visible = hx > -.3; }
     for (const p of this.povo) { const d = p.x * hx + p.z * hz - E; p.some = d > 0 && p.y + 1.4 > d * r && p.y > .5; } for (const b of this.bandeiras) { const d = b.g.position.x * hx + b.g.position.z * hz - E; b.g.visible = !(d > 0 && b.g.position.y + 3 > d * r); }
   }

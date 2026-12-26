@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Queimado</title>
-<meta name="description" content="Queimado, o jogo de rua brasileiro em 3D, em português: dois times de 4, bola na mão, linha no meio e a área dos Queimados no fundo. De 1 a 4 jogadores com controles, teclado e mouse, toque ou celular como controle por QR code, offline ou online, e bots completando os times. Tem loja com moedas ganhas jogando (bolas, personagens, roupas e mapas), replay, modo claro e escuro. Também chamado de queimada, carimba, caçador ou dodgeball.">
+<meta name="description" content="Queimado, o jogo de rua brasileiro em 3D, em português: dois times de 4, bola na mão, linha no meio e a área dos Queimados no fundo. De 1 a 4 jogadores com controles, teclado e mouse, toque ou celular como controle por QR code, offline ou online, com tela única ou dividida, e bots completando os times. Tem loja com moedas ganhas jogando (bolas, personagens, roupas e mapas), replay, modo claro e escuro. Também chamado de queimada, carimba, caçador ou dodgeball.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="css/estilo.css"><link rel="stylesheet" href="css/queimado.css">
 <script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js"}}</script>
@@ -22,8 +22,8 @@
 <div id="jogando" hidden>
   <div id="placarBox"><div id="time0"><span></span><b id="pts0">0</b></div><div id="meio"><span id="relogio">5:00</span><span id="tempoN">1º tempo</span></div><div id="time1"><span></span><b id="pts1">0</b></div></div>
   <div id="vivos0" class="vivos"></div><div id="vivos1" class="vivos"></div>
-  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg></button>
-  <div id="nomes" aria-hidden="true"></div><div id="cargas" aria-hidden="true"></div><div id="folegos" aria-hidden="true"></div><div id="dicas" aria-hidden="true"></div><div id="zoas" aria-hidden="true"></div><b id="posse" aria-hidden="true" hidden></b>
+  <button id="abreCam" type="button" aria-label="Câmera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg></button>
+  <div id="telas" aria-hidden="true" hidden></div><div id="nomes" aria-hidden="true"></div><div id="cargas" aria-hidden="true"></div><div id="folegos" aria-hidden="true"></div><div id="dicas" aria-hidden="true"></div><div id="zoas" aria-hidden="true"></div><b id="posse" aria-hidden="true" hidden></b>
   <p id="fala" role="status"></p><div id="seloReplay" hidden><b>Replay</b><span>Aperte qualquer botão para pular</span></div>
   <div id="ajuda" aria-hidden="true"></div>
   <div id="toque" hidden><div id="alavanca" aria-hidden="true"><i></i></div><button id="bZoa" type="button" tabindex="-1">Zoar</button><button id="bAgarra" type="button" tabindex="-1">Agarrar</button><button id="bPula" type="button" tabindex="-1">Pular</button><button id="bAbaixa" type="button" tabindex="-1">Abaixar</button><button id="bEsquiva" type="button" tabindex="-1">Esquivar</button><button id="bPassa" type="button" tabindex="-1">Passar</button><button id="bLanca" type="button" tabindex="-1">Queimar</button></div>
@@ -51,7 +51,7 @@
 
 <section id="conexao" class="tela" hidden aria-labelledby="tCo">
   <header class="topo"><h2 id="tCo">Como cada um vai jogar?</h2><button type="button" data-volta>Voltar</button></header>
-  <div class="corpoTela"><div id="lugares" aria-live="polite"></div><div id="opcoesC"></div><div id="qrBox"></div></div>
+  <div class="corpoTela"><div class="coluna"><div id="lugares" aria-live="polite"></div><div id="telaBox" hidden><p class="rot" id="rTela">Tela:</p><div id="telaModo" class="dois" role="group" aria-labelledby="rTela"></div></div></div><div id="opcoesC"></div><div id="qrBox"></div></div>
   <footer><p id="conexaoN"></p><button id="montar" class="forte" type="button">Montar os times</button></footer>
 </section>
 
@@ -66,7 +66,7 @@
   <header class="topo"><h2 id="tCj">Como se joga</h2><button type="button" data-volta>Voltar</button></header>
   <div class="rola" tabindex="0" aria-label="Regras e botões"><p class="abre">Dois times, uma linha no meio. Acerte a bola nos rivais sem deixar que agarrem. Queimou os quatro, ponto do seu time.</p>
   <div id="regras"><article><h3>Queimar</h3><p>segure para dar força e solte. Soltou na faixa amarela da barra, a bolada sai perfeita. O direcional escolhe quem você mira e ainda entorta a bola no ar.</p></article><article><h3>Agarrar</h3><p>aperte na hora em que a bola chega. Agarrou, não queima e a bola é sua. Cedo ou tarde demais, queimou.</p></article><article><h3>Esquivar</h3><p>cambalhota para o lado que você aponta. No começo dela a bola passa direto.</p></article><article><h3>Pular e abaixar</h3><p>bola baixa passa por baixo de quem pula; bola alta passa por cima de quem se abaixa.</p></article><article><h3>Queimados</h3><p>é a área no fundo, atrás do outro time. Quem leva bolada vai para lá com a bola na mão, e o jogo e o relógio esperam. Quando chega, vale de novo: se queimar alguém, sai de lá.</p></article><article><h3>Placar</h3><p>queimou os quatro, um ponto e começa outra rodada. Se o tempo acabar no meio, ganha o ponto quem tiver mais gente em campo. Empate vai para a bola de ouro: a primeira queimada decide.</p></article><article><h3>Bola fria</h3><p>depois que quica no chão, não queima mais ninguém.</p></article><article><h3>Passar</h3><p>tem botão próprio. Vale passar para quem está nos Queimados.</p></article><article><h3>Altura da bolada</h3><p>em pé ela sai alta, abaixado sai rasteira, e no meio do pulo sai mais forte.</p></article><article><h3>Finta</h3><p>segurando a força, aperte esquivar. Quem cair na finta gasta a esquiva dele.</p></article><article><h3>Zoar</h3><p>Sem a bola, segure o botão e faça lero-lero de qualquer lugar da quadra. Os bots ficam com raiva, miram em você e erram mais. Solte para fugir.</p></article><article><h3>Cansaço</h3><p>correr, pular e mergulhar gastam fôlego. Sem fôlego você fica lento e a bola sai fraca. Parado ou abaixado, recupera.</p></article><article><h3>Dez segundos</h3><p>time que segura a bola demais perde a posse.</p></article><article><h3>Bola de fogo</h3><p>Com o poder de fogo da loja, a bolada perfeita pega fogo: vai mais rápido e ninguém agarra. Só esquivando, pulando ou abaixando.</p></article><article><h3>Moedas</h3><p>Toda partida até o fim rende moedas. Ganhar, queimar, agarrar e escapar rendem mais. Troque na loja.</p></article></div>
-  <h3 class="sub">Botões</h3><div class="tabela" id="tabelaBotoes"></div><p class="miudo">No mouse, o cursor aponta a mira: o esquerdo queima (sem a bola, agarra), o direito passa (sem a bola, esquiva) e a rodinha pula. V no teclado troca o zoom da câmera.</p></div>
+  <h3 class="sub">Botões</h3><div class="tabela" id="tabelaBotoes"></div><p class="miudo">No mouse, o cursor aponta a mira: o esquerdo queima (sem a bola, agarra), o direito passa (sem a bola, esquiva) e a rodinha pula. V no teclado, B no teclado setas ou Select no controle trocam o zoom da câmera. Com 2 ou mais jogadores no mesmo aparelho dá para dividir a tela: cada um joga com a câmera atrás da própria criança.</p></div>
 </section>
 
 <section id="loja" class="tela" hidden aria-labelledby="tLo">
@@ -83,13 +83,14 @@
   <div class="vai"><p id="quemEntra"></p><button id="voltarMenu" type="button">Voltar</button><button id="comecar" class="forte soDono" type="button">Começar</button></div>
 </section>
 
-<section id="pausa" class="cartaz" hidden aria-labelledby="tp"><h2 id="tp">Pausado</h2><p id="pausaTexto"></p><button id="voltar" class="forte" type="button">Continuar</button><div class="dupla"><button type="button" data-abre="camera">Câmera</button><button type="button" data-abre="sons">Som</button></div><button type="button" data-abre="aparelhos" class="soDono">Trocar teclado e controle</button><div class="dupla"><button id="verReplay" type="button">Ver replay</button><button id="autoReplay" type="button"></button></div><button class="tema" type="button"></button><button id="ajudar" type="button">Desligar ajuda na tela</button><button id="reiniciar" class="soDono" type="button">Recomeçar</button><button id="sair" type="button">Sair da partida</button></section>
+<section id="pausa" class="cartaz" hidden aria-labelledby="tp"><h2 id="tp">Pausado</h2><p id="pausaTexto"></p><button id="voltar" class="forte" type="button">Continuar</button><div class="dupla"><button type="button" data-abre="camera">Câmera</button><button type="button" data-abre="sons">Som</button></div><button id="dividir" type="button"></button><button type="button" data-abre="aparelhos" class="soDono">Trocar teclado e controle</button><div class="dupla"><button id="verReplay" type="button">Ver replay</button><button id="autoReplay" type="button"></button></div><button class="tema" type="button"></button><button id="ajudar" type="button">Desligar ajuda na tela</button><button id="reiniciar" class="soDono" type="button">Recomeçar</button><button id="sair" type="button">Sair da partida</button></section>
 <section id="camera" class="cartaz canto" hidden aria-labelledby="tCam"><h2 id="tCam">Câmera</h2>
-  <div class="ajuste"><label for="eixo">Eixo</label><output id="eixoV" for="eixo"></output><input id="eixo" type="range" min="-180" max="180" step="15"></div>
-  <div class="ajuste"><label for="incl">Inclinação</label><output id="inclV" for="incl"></output><input id="incl" type="range" min="28" max="86" step="2"></div>
-  <p class="rot" id="rZoom">Zoom</p><div id="zooms" role="group" aria-labelledby="rZoom"></div>
-  <p class="miudo">No jogo, V no teclado ou Select no controle troca o zoom.</p>
-  <div class="dupla"><button id="camPadrao" type="button">Padrão</button><button class="forte" type="button" data-volta>Pronto</button></div></section>
+  <div id="deQuem" role="group" aria-label="De quem é a câmera" hidden></div>
+  <fieldset id="zooms"><legend>Zoom</legend></fieldset>
+  <div class="ajuste"><label for="camD">Distância</label><output id="camDV" for="camD"></output><input id="camD" type="range" step="0.1" data-p="5"></div>
+  <div class="ajuste"><label for="camR">Eixo (giro)</label><output id="camRV" for="camR"></output><input id="camR" type="range" step="1" data-p="3"></div>
+  <div class="ajuste"><label for="camA">Inclinação</label><output id="camAV" for="camA"></output><input id="camA" type="range" step="1" data-p="2"></div>
+  <div class="dupla"><button id="camPadrao" type="button">Voltar ao padrão</button><button class="forte" type="button" data-volta>Pronto</button></div></section>
 <section id="sons" class="cartaz" hidden aria-labelledby="tSom"><h2 id="tSom">Som</h2>
   <div class="ajuste"><label for="efeitos">Efeitos</label><output id="efeitosV" for="efeitos"></output><input id="efeitos" type="range" min="0" max="100" step="5"><button id="comEfeitos" type="button" aria-label="Efeitos"></button></div>
   <div class="ajuste"><label for="musica">Música</label><output id="musicaV" for="musica"></output><input id="musica" type="range" min="0" max="100" step="5"><button id="comMusica" type="button" aria-label="Música"></button></div>

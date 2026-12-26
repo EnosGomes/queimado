@@ -50,3 +50,9 @@ Nos menus, o botão de pular confirma e o de abaixar volta. Controle genérico c
 As moedas e compras ficam salvas no navegador de cada aparelho.
 
 Bibliotecas incluídas em `js/lib`, todas com licença MIT: three.js 0.160, PeerJS 1.5.4 e qrcode-generator 1.4.4.
+
+## Tela dividida e câmera
+
+- Com 2, 3 ou 4 jogadores no mesmo aparelho, escolha "Tela dividida" em "Como cada um vai jogar?" ou no menu de pausa. Com 3, o quarto canto mostra a quadra toda.
+- Cada jogador tem a própria câmera. O botão de câmera ao lado do pausar abre o painel: Perto, Padrão, Longe e Aérea, com distância, giro e inclinação. Tudo fica guardado no aparelho.
+- Atalho de zoom: V (teclado WASD), B (teclado setas) ou Select (controle).

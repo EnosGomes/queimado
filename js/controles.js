@@ -45,9 +45,9 @@ export function legenda(d, setasLivres) {
   if (d[0] === 'c') { const g = padDe(d), f = FACE[g ? marca(g) : 'generico'], meu = g && gravados[g.id]; return ACOES.map(a => meu?.[a] ? 'b' in meu[a] ? (g.mapping === 'standard' && f[meu[a].b]) || `botão ${meu[a].b + 1}` : `eixo ${meu[a].e}` : PADRAO[a].map(i => f[i]).join(' ou ')); }
   if (d === 't2') return [', ou 1', '. ou 2', 'M ou 4', '; ou 3', 'Enter ou 0', 'Shift ou 5', 'N ou 6']; if (d === 'tm' || d === 't1') return setasLivres ? ['F ou J', 'G ou K', 'R ou I', 'H ou L', 'Espaço', 'C ou Shift', 'E ou U'] : ['F', 'G', 'R', 'H', 'Espaço', 'C', 'E']; return null;
 }
-/* giro: o eixo da câmera em radianos. Para cima no direcional é sempre para cima na tela */
+/* giro: o eixo da câmera em radianos, ou uma função que dá o de cada vaga (tela dividida). Para cima no direcional é sempre para cima na tela */
 export function naQuadra(e, giro, comRato) { if (!e) return NADA; let { x, y } = e; const c = Math.cos(giro), s = Math.sin(giro), m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; } return { x: x * c + y * s, z: y * c - x * s, ...Object.fromEntries(ACOES.map(a => [a, !!e[a]])), ...(comRato && rato.ativo ? { ax: rato.ax, az: rato.az } : {}) }; }
-export function entradas(sala, giro, remotas) { const livres = !sala.vagas.some(v => v.dispositivo === 't2'); return sala.vagas.map(v => v.tipo === 'remoto' ? remotas?.get(v.dispositivo) || NADA : v.tipo !== 'local' ? NADA : naQuadra(bruto(v.dispositivo, livres), giro, v.dispositivo === 'tm')); }
+export function entradas(sala, giro, remotas) { const livres = !sala.vagas.some(v => v.dispositivo === 't2'); return sala.vagas.map((v, i) => v.tipo === 'remoto' ? remotas?.get(v.dispositivo) || NADA : v.tipo !== 'local' ? NADA : naQuadra(bruto(v.dispositivo, livres), typeof giro === 'function' ? giro(i) : giro, v.dispositivo === 'tm')); }
 /* quem joga online usa tudo o que tiver à mão: teclado, mouse, toque e qualquer controle */
 export function tudoJunto() { const l = [bruto('tm'), bruto('toque'), ...pads().map(leiaPad)], r = { x: 0, y: 0 }; for (const e of l) { if (Math.hypot(e.x, e.y) > Math.hypot(r.x, r.y)) { r.x = e.x; r.y = e.y; } for (const a of ACOES) r[a] ||= !!e[a]; } return r; }
 export const avisa = { treme: null }; /* jogo.js põe aqui como mandar a tremida para o celular */
