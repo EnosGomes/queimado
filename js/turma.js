@@ -12,13 +12,19 @@ export const TURMA = [
   { nome: 'Trovão', pele: '#5f3b28', cabelo: '#18100c', camisa: '#2f6fae', short: '#e0a02c', estilo: 'black', num: 99, dom: 'A bolada mais forte da rua.', forca: 1.2, mira: .93, agil: 1.01, mao: .94, ginga: .95, folego: 0.86 },
   { nome: 'Mola', pele: '#8a5a3c', cabelo: '#2a1a14', camisa: '#5fae4a', short: '#7a3b8e', estilo: 'coques', num: 21, dom: 'Escapa e já responde.', forca: 1.02, mira: .98, agil: 1.07, mao: .96, ginga: 1.12, folego: 1.04 },
   { nome: 'Bico', pele: '#f0c8a4', cabelo: '#c9702e', camisa: '#d9432f', short: '#40405a', estilo: 'curto', num: 13, dom: 'Mira no pé e queima.', forca: 1.05, mira: 1.16, agil: .97, mao: .97, ginga: .97, folego: 0.95 },
-  { nome: 'Régua', pele: '#c98a5e', cabelo: '#3a2218', camisa: '#8fcfd6', short: '#6b4a34', estilo: 'tranca', num: 5, dom: 'Acerta lá dos Queimados.', forca: 1.07, mira: 1.18, agil: .93, mao: 1.03, ginga: .95, folego: 1.1 }
+  { nome: 'Régua', pele: '#c98a5e', cabelo: '#3a2218', camisa: '#8fcfd6', short: '#6b4a34', estilo: 'tranca', num: 5, dom: 'Acerta lá dos Queimados.', forca: 1.07, mira: 1.18, agil: .93, mao: 1.03, ginga: .95, folego: 1.1 },
+  /* os quatro da loja */
+  { nome: 'Faísca', preco: 180, pele: '#e8b48c', cabelo: '#ff7a1a', camisa: '#2c2a33', short: '#d9432f', estilo: 'moicano', num: 66, dom: 'Braço rápido e pavio curto.', forca: 1.15, mira: 1.06, agil: 1.06, mao: .96, ginga: 1, folego: .95 },
+  { nome: 'Zefa', preco: 180, pele: '#5f3b28', cabelo: '#2a1a14', camisa: '#7a4fc0', short: '#ffc93c', estilo: 'cacheado', num: 12, dom: 'Muralha: segura e não cansa.', forca: 1.02, mira: 1.02, agil: 1, mao: 1.25, ginga: 1, folego: 1.25 },
+  { nome: 'Pipoca', preco: 220, pele: '#c98a5e', cabelo: '#3a2218', camisa: '#4ab3e0', short: '#fff4d6', estilo: 'rabo', num: 20, dom: 'Pula, rola e some da frente.', forca: .98, mira: 1, agil: 1.15, mao: 1, ginga: 1.25, folego: 1.08 },
+  { nome: 'Cabeção', preco: 260, pele: '#f0c8a4', cabelo: '#4a2c1c', camisa: '#5fae4a', short: '#40405a', estilo: 'oculos', num: 1, dom: 'Calcula tudo: mira de laboratório.', forca: 1.08, mira: 1.26, agil: .97, mao: 1.12, ginga: 1, folego: 1 }
 ];
 export const ATRIBUTOS = [['forca', 'Força'], ['mira', 'Mira'], ['agil', 'Corrida'], ['mao', 'Agarrar'], ['ginga', 'Esquiva'], ['folego', 'Fôlego']];
 
 export const ROUPAS = [
   { id: 'uniforme', nome: 'Uniforme' }, { id: 'regata', nome: 'Regata' }, { id: 'listrada', nome: 'Listrada' }, { id: 'jardineira', nome: 'Jardineira' },
-  { id: 'colete', nome: 'Colete' }, { id: 'heroi', nome: 'Capa de herói' }, { id: 'saia', nome: 'Saia rodada' }, { id: 'moletom', nome: 'Moletom' }
+  { id: 'colete', nome: 'Colete' }, { id: 'heroi', nome: 'Capa de herói' }, { id: 'saia', nome: 'Saia rodada' }, { id: 'moletom', nome: 'Moletom' },
+  { id: 'cangaceiro', nome: 'Cangaceiro', preco: 150 }, { id: 'quimono', nome: 'Quimono', preco: 120 }, { id: 'dourado', nome: 'Craque de ouro', preco: 300 }
 ];
 export const CORES = [
   { id: 'vermelho', nome: 'Vermelho', camisa: '#e0342c', escura: '#8f1d1a', clara: '#ffd9cf', short: '#ffffff' },
@@ -36,7 +42,10 @@ export const BOLAS = [
   { id: 'volei', nome: 'Bola de vôlei', frase: 'Equilibrada, boa para começar.', vel: 1, agarra: 1, quica: .62, curva: .5, g: 9, efeito: 6, cor: '#ffd23f' },
   { id: 'borracha', nome: 'Bola de borracha', frase: 'Quica muito e volta da parede.', vel: 1.04, agarra: .9, quica: .88, curva: .8, g: 9, efeito: 6, cor: '#e0342c' },
   { id: 'meia', nome: 'Bola de meia', frase: 'Não quica. Fácil de agarrar.', vel: .86, agarra: 1.3, quica: .16, curva: .3, g: 10, efeito: 3, cor: '#b9b2c6' },
-  { id: 'capotao', nome: 'Capotão', frase: 'Pesada, rápida e ruim de segurar.', vel: 1.14, agarra: .8, quica: .4, curva: .15, g: 10, efeito: 2, cor: '#8a4a22' }
+  { id: 'capotao', nome: 'Capotão', frase: 'Pesada, rápida e ruim de segurar.', vel: 1.14, agarra: .8, quica: .4, curva: .15, g: 10, efeito: 2, cor: '#8a4a22' },
+  { id: 'praia', nome: 'Bola de praia', preco: 90, frase: 'Enorme de leve: flutua e engana todo mundo.', vel: .84, agarra: 1.18, quica: .8, curva: 3.4, g: 6, efeito: 13, cor: '#fffdf6' },
+  { id: 'coco', nome: 'Coco seco', preco: 160, frase: 'Pesado e torto: quica para onde quer.', vel: 1.12, agarra: .78, quica: .5, curva: 1.2, g: 11, efeito: 2, cor: '#6b4427' },
+  { id: 'fogo', nome: 'Bola de fogo', preco: 400, fogo: true, frase: 'Bolada perfeita pega fogo: ninguém agarra, só esquivando.', vel: 1.08, agarra: .9, quica: .6, curva: .4, g: 8.6, efeito: 6, cor: '#ff6a1a' }
 ];
 export const NIVEIS = {
   facil:   { nome: 'Fácil',   vel: .86, agarra: .12, esquiva: .26, reage: .34, perfeita: .08, calma: 1.5, erro: 1.9 },

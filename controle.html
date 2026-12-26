@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Controle do Queimado</title>
+<meta name="description" content="O celular vira controle do jogo Queimado: aponte a câmera para o QR code da tela do jogo e jogue pelos botões do aparelho.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:'Londrina Solid';font-weight:400;src:url(fontes/londrina-400.woff2) format('woff2')}@font-face{font-family:'Londrina Solid';font-weight:900;src:url(fontes/londrina-900.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:600;src:url(fontes/nunito-600.woff2) format('woff2')}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none}body{--j:#ffc93c;background:#2b1b3d;color:#fff6e2;font:600 16px/1.4 Nunito,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#campo{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#campo[hidden]{display:none}
+button{font:400 clamp(17px,5vmin,24px)/1 'Londrina Solid',Impact,sans-serif;border:0;color:#2b1b3d;background:#fff6e2;touch-action:none}
+#base{position:absolute;left:4vmin;bottom:7vmin;width:50vmin;height:50vmin;border-radius:50%;background:#3d2a55;border:4px solid #5d477c}#base i{position:absolute;left:50%;top:50%;width:22vmin;height:22vmin;margin:-11vmin;border-radius:50%;background:var(--j)}
+#zona{position:absolute;left:0;top:18%;bottom:0;width:50%}
+.b{position:absolute;border-radius:50%;width:19vmin;height:19vmin;padding:0}.b.on{filter:brightness(1.25);transform:scale(.93)}
+#lanca{width:27vmin;height:27vmin;right:4vmin;bottom:5vmin;background:#d9432f;color:#fff;font-size:clamp(20px,6.4vmin,32px)}#passa{right:33vmin;bottom:4vmin;background:#ffc93c}#agarra{right:29vmin;bottom:25vmin;background:#5fe0a8}#pula{right:7vmin;bottom:35vmin}#abaixa{right:28vmin;bottom:46vmin}#esquiva{right:50vmin;bottom:16vmin}#zoa{right:7vmin;bottom:56vmin;background:#ff9ad8}
+#alto{position:absolute;top:2vmin;left:3vmin;right:3vmin;display:flex;gap:10px;align-items:center}#alto b{font:900 26px/1 'Londrina Solid',Impact,sans-serif;background:var(--j);color:#2b1b3d;border-radius:9px;padding:8px 14px}#alto span{margin-right:auto;font-size:14px}#alto button{border-radius:9px;min-height:44px;padding:0 16px;font-size:18px;background:#5d477c;color:#fff6e2}
+#aviso{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:26px;background:#b3261e}#aviso[hidden]{display:none}#aviso h1{font:900 54px/.95 'Londrina Solid',Impact,sans-serif;color:#ffc93c;margin:0}#aviso p{margin:0;font-size:19px;max-width:32ch}#aviso button{border-radius:12px;min-height:56px;padding:0 28px;font-size:26px}
+@media(orientation:portrait){#base{width:44vw;height:44vw;left:3vw;bottom:9vw}#base i{width:20vw;height:20vw;margin:-10vw}.b{width:17vw;height:17vw}#lanca{width:25vw;height:25vw;right:4vw;bottom:8vw}#passa{right:31vw;bottom:7vw}#agarra{right:27vw;bottom:27vw}#pula{right:6vw;bottom:36vw}#abaixa{right:26vw;bottom:47vw}#esquiva{right:46vw;bottom:55vw}#zoa{right:6vw;bottom:56vw}}
+</style>
+</head>
+<body>
+<div id="campo" hidden><div id="alto"><b id="quem">J1</b><span id="estado">Conectado</span><button id="zoom" type="button">Zoom</button><button id="pausa" type="button">Pausa</button></div>
+<div id="zona"></div><div id="base"><i></i></div>
+<button class="b" id="zoa" type="button">Zoar</button><button class="b" id="pula" type="button">Pular</button><button class="b" id="abaixa" type="button">Abaixar</button><button class="b" id="esquiva" type="button">Esquivar</button><button class="b" id="agarra" type="button">Agarrar</button><button class="b" id="passa" type="button">Passar</button><button class="b" id="lanca" type="button">Queimar</button></div>
+<div id="aviso"><h1>Queimado</h1><p id="texto" role="status">Conectando ao jogo...</p><button id="tenta" type="button" hidden>Tentar de novo</button></div>
+<script type="module">
+import { entraNaSala, podeConectar } from './js/rede.js';
+const $ = i => document.getElementById(i), sala = new URLSearchParams(location.search).get('sala'), e = { x: 0, y: 0 }, BOT = ['lanca', 'passa', 'agarra', 'esquiva', 'pula', 'abaixa', 'zoa', 'pausa', 'zoom']; for (const b of BOT) e[b] = false; let linha = null, sujo = false, ultimo = 0;
+const diz = (t, botao) => { $('texto').textContent = t; $('aviso').hidden = false; $('campo').hidden = true; $('tenta').hidden = !botao; };
+async function conecta() {
+  if (!/^\d{5}$/.test(sala || '')) return diz('Abra esta página apontando a câmera para o QR code que aparece no jogo, em "Escolher controles".'); if (!podeConectar()) return diz('Aqui este controle não consegue conectar. Abra pelo site do jogo.');
+  diz('Conectando ao jogo...'); try { linha = await entraNaSala(sala, { tipo: 'controle' }, { chegou, caiu: () => { linha = null; diz('A conexão com o jogo caiu.', true); } }); linha.manda({ t: 'oi' }); } catch { linha = null; diz('Não achei o jogo. Confira se a tela do QR code continua aberta e se o celular tem internet.', true); }
+}
+function chegou(m) { if (m.t === 'ola') { document.body.style.setProperty('--j', m.cor || '#ffc93c'); $('quem').textContent = m.j ? 'J' + m.j : 'Reserva'; $('estado').textContent = m.j ? 'Conectado. Pular confirma, Abaixar volta.' : 'Conectado. Escolha este celular em Controles.'; $('aviso').hidden = true; $('campo').hidden = false; navigator.wakeLock?.request?.('screen').catch(() => {}); } else if (m.t === 'treme') navigator.vibrate?.(m.ms); else if (m.t === 'nao') diz(m.por, true); }
+/* manda na hora em que um botão muda; o direcional vai no máximo 40 vezes por segundo */
+const envia = () => { sujo = false; ultimo = performance.now(); linha?.manda({ t: 'e', e: { ...e } }); }; setInterval(() => { if (sujo && performance.now() - ultimo > 24 || performance.now() - ultimo > 900) envia(); }, 12);
+const dedos = new Map(); for (const b of BOT) $(b).addEventListener('pointerdown', v => { v.preventDefault(); dedos.set(v.pointerId, b); e[b] = true; $(b).classList.add('on'); navigator.vibrate?.(12); envia(); });
+let vara = null; const pino = $('base').firstElementChild, move = v => { const r = $('base').getBoundingClientRect(), R = r.width * .34; let x = (v.clientX - vara.x) / R, y = (v.clientY - vara.y) / R; const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; } e.x = Math.round(x * 100) / 100; e.y = Math.round(y * 100) / 100; pino.style.transform = `translate(${x * R}px,${y * R}px)`; sujo = true; };
+const pega = v => { if (vara) return; v.preventDefault(); const r = $('base').getBoundingClientRect(), dentro = v.clientX > r.left && v.clientX < r.right && v.clientY > r.top && v.clientY < r.bottom; vara = { id: v.pointerId, x: dentro ? r.left + r.width / 2 : v.clientX, y: dentro ? r.top + r.height / 2 : v.clientY }; move(v); }; $('zona').addEventListener('pointerdown', pega); $('base').addEventListener('pointerdown', pega);
+addEventListener('pointermove', v => { if (vara?.id === v.pointerId) move(v); });
+const solta = v => { if (vara?.id === v.pointerId) { vara = null; e.x = e.y = 0; pino.style.transform = ''; envia(); } const b = dedos.get(v.pointerId); if (b) { dedos.delete(v.pointerId); e[b] = false; $(b).classList.remove('on'); envia(); } }; addEventListener('pointerup', solta); addEventListener('pointercancel', solta); addEventListener('contextmenu', v => v.preventDefault());
+document.addEventListener('visibilitychange', () => { if (document.hidden) { for (const b of BOT) e[b] = false; e.x = e.y = 0; envia(); } }); $('tenta').onclick = conecta; conecta();
+</script>
+</body>
+</html>

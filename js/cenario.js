@@ -4,8 +4,10 @@ import { Molde, PECAS, pintarChao, semear, sorte } from './pecas.js';
 import { CAMPO } from './partida.js';
 import rua from './mapas/rua-27.js';
 import castelinho from './mapas/castelinho.js';
+import campinho from './mapas/campinho.js';
+import praia from './mapas/praia.js';
 /* mapa novo: copie um dos arquivos, mude as peças e ponha aqui */
-export const MAPAS = [rua, castelinho];
+export const MAPAS = [rua, castelinho, campinho, praia];
 
 const texto = (t, cor, fundo, w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w / h * 128); c.height = 128; const g = c.getContext('2d'); if (fundo) { g.fillStyle = fundo; g.fillRect(0, 0, c.width, 128); } let f = 98; do { g.font = `900 ${f}px "Londrina Solid",Impact,sans-serif`; f -= 4; } while (g.measureText(t).width > c.width - 24 && f > 20); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; if (!fundo) { g.lineWidth = 16; g.strokeStyle = '#3a1630'; g.strokeText(t, c.width / 2, 70); } g.fillStyle = cor; g.fillText(t, c.width / 2, 70); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; return x; };
 

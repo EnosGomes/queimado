@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Queimado</title>
-<meta name="description" content="Queimado, o jogo de rua brasileiro em 3D, em português: dois times de 4, bola na mão, linha no meio e a área dos Queimados no fundo. De 1 a 4 jogadores no mesmo aparelho, com controles, teclado e mouse ou toque, e bots completando os times. Dois tempos de 5 minutos, doze crianças, roupas, cores de time, seis tipos de bola e dois mapas: Rua 27 e o ginásio Castelinho. Também chamado de queimada, carimba, caçador ou dodgeball.">
+<meta name="description" content="Queimado, o jogo de rua brasileiro em 3D, em português: dois times de 4, bola na mão, linha no meio e a área dos Queimados no fundo. De 1 a 4 jogadores com controles, teclado e mouse, toque ou celular como controle por QR code, offline ou online, e bots completando os times. Tem loja com moedas ganhas jogando (bolas, personagens, roupas e mapas), replay, modo claro e escuro. Também chamado de queimada, carimba, caçador ou dodgeball.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="css/estilo.css"><link rel="stylesheet" href="css/queimado.css">
 <script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js"}}</script>
@@ -12,7 +12,9 @@
 <canvas id="tela" tabindex="-1" aria-label="Quadra de queimado em 3D"></canvas>
 <div id="carregando" role="status" aria-label="Carregando o jogo">
   <p class="cgNome">Queimado</p>
-  <div class="cgCena" aria-hidden="true"><i class="cgLinha"></i><svg class="cgKid esq" viewBox="0 0 80 120" aria-hidden="true"><ellipse cx="40" cy="115" rx="26" ry="4" fill="#1c1128" opacity=".5"/><g class="cgCorpo"><path d="M32 82v26M48 82v26" stroke="#b97a50" stroke-width="11" stroke-linecap="round"/><path d="M26 72h28v16H26z" fill="#fff6e2"/><rect x="23" y="46" width="34" height="32" rx="12" fill="#e0342c"/><path d="M27 54L14 70" stroke="#b97a50" stroke-width="9" stroke-linecap="round"/><g class="cgBraco"><path d="M53 54L68 66" stroke="#b97a50" stroke-width="9" stroke-linecap="round"/></g><circle cx="40" cy="27" r="21" fill="#b97a50"/><path d="M18 25a22 22 0 0 1 44 0c-6-8-12-9-22-9s-16 1-22 9z" fill="#2a1a14"/><circle cx="42" cy="28" r="2.8" fill="#1d1412"/><circle cx="54" cy="28" r="2.8" fill="#1d1412"/><path d="M43 37q5 4 10 0" stroke="#7c2f2a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg><svg class="cgKid dir" viewBox="0 0 80 120" aria-hidden="true"><ellipse cx="40" cy="115" rx="26" ry="4" fill="#1c1128" opacity=".5"/><g class="cgCorpo"><path d="M32 82v26M48 82v26" stroke="#5f3b28" stroke-width="11" stroke-linecap="round"/><path d="M26 72h28v16H26z" fill="#fff6e2"/><rect x="23" y="46" width="34" height="32" rx="12" fill="#1f5fd0"/><path d="M27 54L14 70" stroke="#5f3b28" stroke-width="9" stroke-linecap="round"/><g class="cgBraco"><path d="M53 54L68 66" stroke="#5f3b28" stroke-width="9" stroke-linecap="round"/></g><circle cx="40" cy="27" r="21" fill="#5f3b28"/><path d="M18 25a22 22 0 0 1 44 0c-6-8-12-9-22-9s-16 1-22 9z" fill="#18100c"/><circle cx="42" cy="28" r="2.8" fill="#1d1412"/><circle cx="54" cy="28" r="2.8" fill="#1d1412"/><path d="M43 37q5 4 10 0" stroke="#7c2f2a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg><div class="cgVai"><div class="cgPula"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><path d="M20 20Q8 18 5 10M20 20q9-8 6-17M20 20q3 11 15 10" stroke="#1f5fd0" stroke-width="4.5" fill="none"/></svg></div></div></div>
+  <div class="cgCena" aria-hidden="true"><i class="cgLinha"></i><svg class="cgKid esq" viewBox="0 0 100 130"><ellipse cx="50" cy="124" rx="28" ry="4" fill="#1c1128" opacity=".5"/><g class="cgCorpo"><g class="cgP1"><path d="M43 90L38 118" stroke="#b97a50" stroke-width="11" stroke-linecap="round"/></g><g class="cgP2"><path d="M57 90L62 118" stroke="#b97a50" stroke-width="11" stroke-linecap="round"/></g><path d="M36 78h28v18H36z" fill="#fff6e2"/><g class="cgB2"><path d="M38 60L26 74L30 84" stroke="#b97a50" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><rect x="33" y="52" width="34" height="34" rx="12" fill="#e0342c"/><circle cx="50" cy="32" r="22" fill="#b97a50"/><path d="M27 30a23 23 0 0 1 46 0c-6-8-13-10-23-10s-17 2-23 10z" fill="#2a1a14"/><circle cx="54" cy="33" r="3" fill="#1d1412"/><circle cx="66" cy="33" r="3" fill="#1d1412"/><path class="cgBoca" d="M55 43q5 4 10 0" stroke="#7c2f2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle class="cgGrito" cx="60" cy="45" r="4.5" fill="#7c2f2a"/><g class="cgB1"><path d="M62 60L78 56L88 44" stroke="#b97a50" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g></svg><svg class="cgKid dir" viewBox="0 0 100 130"><ellipse cx="50" cy="124" rx="28" ry="4" fill="#1c1128" opacity=".5"/><g class="cgCorpo"><g class="cgP1"><path d="M43 90L38 118" stroke="#5f3b28" stroke-width="11" stroke-linecap="round"/></g><g class="cgP2"><path d="M57 90L62 118" stroke="#5f3b28" stroke-width="11" stroke-linecap="round"/></g><path d="M36 78h28v18H36z" fill="#fff6e2"/><g class="cgB2"><path d="M38 60L26 74L30 84" stroke="#5f3b28" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><rect x="33" y="52" width="34" height="34" rx="12" fill="#1f5fd0"/><circle cx="50" cy="32" r="22" fill="#5f3b28"/><path d="M27 30a23 23 0 0 1 46 0c-6-8-13-10-23-10s-17 2-23 10z" fill="#18100c"/><circle cx="54" cy="33" r="3" fill="#1d1412"/><circle cx="66" cy="33" r="3" fill="#1d1412"/><path class="cgBoca" d="M55 43q5 4 10 0" stroke="#7c2f2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle class="cgGrito" cx="60" cy="45" r="4.5" fill="#7c2f2a"/><g class="cgB1"><path d="M62 60L78 56L88 44" stroke="#5f3b28" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g></svg>
+    <div class="cgVoa"><svg class="cgBola" viewBox="0 0 80 44"><g class="cgChama"><path d="M58 22C44 2 36 14 4 6c12 9-4 10 0 17 3 9 14 6 10 16 16-3 32 2 44-7z" fill="#ff6a1a"/><path d="M58 24C46 13 38 19 20 16c8 5 1 9 7 14 10 0 20 3 31-3z" fill="#ffc93c"/></g><circle cx="60" cy="22" r="15" fill="#f3e2bd"/><circle cx="60" cy="18" r="4.5" fill="#d9432f"/><path d="M46 26q6-7 13-2t15-4q-1 16-14 17-10 0-14-11z" fill="#6b3a16"/></svg></div>
+    <svg class="cgImpacto" viewBox="0 0 80 80"><path d="M40 0l8 24 24-10-14 21 22 9-24 5 9 25-20-16-10 22-4-25-24 9 15-20L0 32l25-2-9-24 19 17z" fill="#ffc93c"/><path d="M40 18l5 14 14-5-8 12 12 5-14 3 5 14-11-9-6 12-2-14-14 5 9-11-13-5 14-1-5-14 11 10z" fill="#ff6a1a"/></svg><b class="cgGrita">Queimou!</b></div>
   <div class="cgTrilho" aria-hidden="true"><div id="cargaBarra"></div><div id="cargaBola"><svg viewBox="0 0 60 44"><path d="M40 22C26 4 20 16 4 8c8 8-2 10 0 16 2 8 8 6 6 14 12-2 22 2 30-6z" fill="#ff6a1a"/><path d="M40 24C30 14 24 20 13 18c5 5 0 8 4 13 8 0 15 2 23-3z" fill="#ffc93c"/><circle cx="42" cy="24" r="14" fill="#f3e2bd"/><path d="M30 28q6-6 12-2t13-3q-2 14-13 14-9 0-12-9z" fill="#4a260f"/></svg></div></div>
   <p id="cargaTexto">Riscando a quadra...</p><p id="cargaDica"></p>
 </div>
@@ -22,51 +24,66 @@
   <div id="vivos0" class="vivos"></div><div id="vivos1" class="vivos"></div>
   <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg></button>
   <div id="nomes" aria-hidden="true"></div><div id="cargas" aria-hidden="true"></div><div id="folegos" aria-hidden="true"></div><div id="dicas" aria-hidden="true"></div><div id="zoas" aria-hidden="true"></div><b id="posse" aria-hidden="true" hidden></b>
-  <p id="fala" role="status"></p>
+  <p id="fala" role="status"></p><div id="seloReplay" hidden><b>Replay</b><span>Aperte qualquer botão para pular</span></div>
   <div id="ajuda" aria-hidden="true"></div>
   <div id="toque" hidden><div id="alavanca" aria-hidden="true"><i></i></div><button id="bZoa" type="button" tabindex="-1">Zoar</button><button id="bAgarra" type="button" tabindex="-1">Agarrar</button><button id="bPula" type="button" tabindex="-1">Pular</button><button id="bAbaixa" type="button" tabindex="-1">Abaixar</button><button id="bEsquiva" type="button" tabindex="-1">Esquivar</button><button id="bPassa" type="button" tabindex="-1">Passar</button><button id="bLanca" type="button" tabindex="-1">Queimar</button></div>
 </div>
 
-<section id="menu" hidden aria-labelledby="titulo">
+<section id="abertura" class="lateral" hidden aria-labelledby="titulo">
   <h1 id="titulo">Queimado</h1>
   <p>4 contra 4. Levou bolada, vai pros Queimados.</p>
-  <p class="rot" id="rMapa">Onde</p><div id="mapas" role="group" aria-labelledby="rMapa"></div>
-  <p class="rot" id="rBola">Bola</p><div id="bolas" role="group" aria-labelledby="rBola"></div><p id="fraseBola" aria-live="polite"></p>
-  <p class="rot" id="rNivel">Bots rivais</p><div id="niveis" role="group" aria-labelledby="rNivel"></div>
-  <p class="rot" id="rVolta">Quem está nos Queimados e acerta</p><div id="voltas" role="group" aria-labelledby="rVolta"></div>
-  <button id="montar" class="forte" type="button">Montar os times</button>
-  <button id="somMenu" type="button" data-abre="sons">Som</button>
-  <details><summary>Como se joga</summary>
-    <ul>
-      <li><b>Queimar:</b> segure para dar força e solte. Soltou na faixa amarela da barra, a bolada sai perfeita. O direcional escolhe quem você mira e ainda entorta a bola no ar.</li>
-      <li><b>Agarrar:</b> aperte na hora em que a bola chega. Agarrou, não queima e a bola é sua. Cedo ou tarde demais, queimou.</li>
-      <li><b>Esquivar:</b> cambalhota para o lado que você aponta. No começo dela a bola passa direto.</li>
-      <li><b>Pular e abaixar:</b> bola baixa passa por baixo de quem pula; bola alta passa por cima de quem se abaixa.</li>
-      <li><b>Altura da bolada:</b> em pé ela sai alta, abaixado sai rasteira, e no meio do pulo sai mais forte.</li>
-      <li><b>Cansaço:</b> correr, pular e mergulhar gastam fôlego. Sem fôlego você fica lento e a bola sai fraca. Parado ou abaixado, recupera.</li>
-      <li><b>Zoar:</b> sem a bola, segure o botão. A criança corre até a linha inimiga e faz lero-lero na cara deles. Os bots ficam com raiva, miram em você e erram mais. Solte para fugir.</li>
-      <li><b>Finta:</b> segurando a força, aperte esquivar. Quem cair na finta gasta a esquiva dele.</li>
-      <li><b>Passar:</b> tem botão próprio. Vale passar para quem está nos Queimados.</li>
-      <li><b>Bola fria:</b> depois que quica no chão, não queima mais ninguém.</li>
-      <li><b>Queimados:</b> é a área no fundo, atrás do outro time. Quem leva bolada vai para lá com a bola na mão, e o jogo e o relógio esperam. Quando chega, vale de novo: se queimar alguém, sai de lá.</li>
-      <li><b>Placar:</b> queimou os quatro, um ponto e começa outra rodada. Se o tempo acabar no meio, ganha o ponto quem tiver mais gente em campo. Empate vai para a bola de ouro: a primeira queimada decide.</li>
-      <li><b>Dez segundos:</b> time que segura a bola demais perde a posse.</li>
-    </ul>
-    <p><b>Controle:</b> analógico anda, X (□) ou R2 queima, Y (△) passa, R1 agarra, L1 esquiva, A (✕) pula, B (○) abaixa, L2 zoa, Start pausa.</p>
-    <p class="pc"><b>Teclado:</b> WASD anda, F queima, G passa, R agarra, H esquiva, Espaço pula, C ou Shift abaixa, E zoa. Quem joga sozinho também pode usar J, K, I, L e U.</p>
-    <p class="pc"><b>Mouse:</b> joga junto com o teclado. O cursor aponta a mira; o botão esquerdo queima (sem a bola, agarra), o direito passa (sem a bola, esquiva) e a rodinha pula.</p>
-    <p class="pc"><b>Teclado 2:</b> setas andam, vírgula queima, ponto passa, M agarra, ponto e vírgula esquiva, Enter pula, Shift direito abaixa, N zoa. No teclado numérico: 1, 2, 4, 3, 0, 5 e 6.</p>
-  </details>
+  <button id="jogaOff" class="forte" type="button">Offline<span>Neste aparelho, de 1 a 4 jogadores</span></button>
+  <button id="jogaOn" class="forte claro" type="button">Online<span>Com amigos, cada um na sua casa</span></button>
+  <div class="dupla"><button type="button" data-abre="loja">Loja <em class="moedas"><svg class="moeda" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c9860f"/><circle cx="12" cy="11" r="10" fill="#ffc93c"/><path d="M12 5l1.8 3.8 4.2.5-3.1 2.8.8 4.1L12 14.200l-3.700 2 .8-4.100L6 9.300l4.200-.5z" fill="#c9860f"/></svg><b></b></em></button><button type="button" data-abre="comoJoga">Como se joga</button></div>
+  <div class="dupla"><button class="tema" type="button"></button><button type="button" data-abre="sons">Som</button></div>
 </section>
+
+<section id="menu" class="lateral" hidden aria-labelledby="tAj">
+  <header class="topo"><h1 id="tAj">Ajustes</h1><button type="button" data-volta>Voltar</button></header>
+  <p class="rot" id="rMapa">Escolha o mapa:</p><div id="mapas" role="group" aria-labelledby="rMapa"></div>
+  <p class="rot" id="rBola">Escolha a bola:</p><div id="bolas" role="group" aria-labelledby="rBola"></div><p id="fraseBola" aria-live="polite"></p>
+  <div id="fogoBox"><p class="rot" id="rFogo">Poder de fogo nas bolas:</p><div id="poderes" class="dois" role="group" aria-labelledby="rFogo"></div></div>
+  <p class="rot" id="rNivel">Escolha a dificuldade dos bots:</p><div id="niveis" role="group" aria-labelledby="rNivel"></div>
+  <p class="rot" id="rVolta">Quem está nos Queimados e acerta:</p><div id="voltas" class="dois" role="group" aria-labelledby="rVolta"></div>
+  <button id="irControles" class="forte" type="button">Escolher controles</button>
+  <button type="button" class="miniLoja" data-abre="loja">Mais mapas, bolas e roupas na loja <em class="moedas"><svg class="moeda" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c9860f"/><circle cx="12" cy="11" r="10" fill="#ffc93c"/><path d="M12 5l1.8 3.8 4.2.5-3.1 2.8.8 4.1L12 14.200l-3.700 2 .8-4.100L6 9.300l4.200-.5z" fill="#c9860f"/></svg><b></b></em></button>
+</section>
+
+<section id="conexao" class="tela" hidden aria-labelledby="tCo">
+  <header class="topo"><h2 id="tCo">Como cada um vai jogar?</h2><button type="button" data-volta>Voltar</button></header>
+  <div class="corpoTela"><div id="lugares" aria-live="polite"></div><div id="opcoesC"></div><div id="qrBox"></div></div>
+  <footer><p id="conexaoN"></p><button id="montar" class="forte" type="button">Montar os times</button></footer>
+</section>
+
+<section id="online" class="tela estreita" hidden aria-labelledby="tOn">
+  <header class="topo"><h2 id="tOn">Jogar online</h2><button type="button" data-volta>Voltar</button></header>
+  <div class="corpoTela" id="onPortas"><div class="porta"><h3>Criar uma sala</h3><p>Você escolhe mapa, bola e bots, e passa o código para até 3 amigos.</p><button id="onCria" class="forte" type="button">Criar sala</button></div>
+  <div class="porta"><h3>Entrar numa sala</h3><p>Digite o código de 5 números que seu amigo passou.</p><output id="onCodigo" aria-label="Código digitado"></output><div id="onTeclado"></div></div></div>
+  <p id="onAviso" role="status"></p>
+</section>
+
+<section id="comoJoga" class="tela" hidden aria-labelledby="tCj">
+  <header class="topo"><h2 id="tCj">Como se joga</h2><button type="button" data-volta>Voltar</button></header>
+  <div class="rola" tabindex="0" aria-label="Regras e botões"><p class="abre">Dois times, uma linha no meio. Acerte a bola nos rivais sem deixar que agarrem. Queimou os quatro, ponto do seu time.</p>
+  <div id="regras"><article><h3>Queimar</h3><p>segure para dar força e solte. Soltou na faixa amarela da barra, a bolada sai perfeita. O direcional escolhe quem você mira e ainda entorta a bola no ar.</p></article><article><h3>Agarrar</h3><p>aperte na hora em que a bola chega. Agarrou, não queima e a bola é sua. Cedo ou tarde demais, queimou.</p></article><article><h3>Esquivar</h3><p>cambalhota para o lado que você aponta. No começo dela a bola passa direto.</p></article><article><h3>Pular e abaixar</h3><p>bola baixa passa por baixo de quem pula; bola alta passa por cima de quem se abaixa.</p></article><article><h3>Queimados</h3><p>é a área no fundo, atrás do outro time. Quem leva bolada vai para lá com a bola na mão, e o jogo e o relógio esperam. Quando chega, vale de novo: se queimar alguém, sai de lá.</p></article><article><h3>Placar</h3><p>queimou os quatro, um ponto e começa outra rodada. Se o tempo acabar no meio, ganha o ponto quem tiver mais gente em campo. Empate vai para a bola de ouro: a primeira queimada decide.</p></article><article><h3>Bola fria</h3><p>depois que quica no chão, não queima mais ninguém.</p></article><article><h3>Passar</h3><p>tem botão próprio. Vale passar para quem está nos Queimados.</p></article><article><h3>Altura da bolada</h3><p>em pé ela sai alta, abaixado sai rasteira, e no meio do pulo sai mais forte.</p></article><article><h3>Finta</h3><p>segurando a força, aperte esquivar. Quem cair na finta gasta a esquiva dele.</p></article><article><h3>Zoar</h3><p>Sem a bola, segure o botão e faça lero-lero de qualquer lugar da quadra. Os bots ficam com raiva, miram em você e erram mais. Solte para fugir.</p></article><article><h3>Cansaço</h3><p>correr, pular e mergulhar gastam fôlego. Sem fôlego você fica lento e a bola sai fraca. Parado ou abaixado, recupera.</p></article><article><h3>Dez segundos</h3><p>time que segura a bola demais perde a posse.</p></article><article><h3>Bola de fogo</h3><p>Com o poder de fogo da loja, a bolada perfeita pega fogo: vai mais rápido e ninguém agarra. Só esquivando, pulando ou abaixando.</p></article><article><h3>Moedas</h3><p>Toda partida até o fim rende moedas. Ganhar, queimar, agarrar e escapar rendem mais. Troque na loja.</p></article></div>
+  <h3 class="sub">Botões</h3><div class="tabela" id="tabelaBotoes"></div><p class="miudo">No mouse, o cursor aponta a mira: o esquerdo queima (sem a bola, agarra), o direito passa (sem a bola, esquiva) e a rodinha pula. V no teclado troca o zoom da câmera.</p></div>
+</section>
+
+<section id="loja" class="tela" hidden aria-labelledby="tLo">
+  <header class="topo"><h2 id="tLo">Loja</h2><em class="moedas grande"><svg class="moeda" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c9860f"/><circle cx="12" cy="11" r="10" fill="#ffc93c"/><path d="M12 5l1.8 3.8 4.2.5-3.1 2.8.8 4.1L12 14.200l-3.700 2 .8-4.100L6 9.300l4.200-.5z" fill="#c9860f"/></svg><b></b></em><button type="button" data-volta>Voltar</button></header>
+  <p id="lojaAviso" role="status"></p><div class="rola" id="vitrine"></div>
+</section>
+
+<section id="mapear" class="cartaz" hidden aria-labelledby="tMa"><h2 id="tMa">Configurar controle</h2><p id="mapearQual"></p><p>Aperte no controle o botão para:</p><b id="mapearAcao"></b><div id="mapearPontos" aria-hidden="true"></div><button id="mapearPula" type="button">Deixar este como está</button><div class="dupla"><button id="mapearPadrao" type="button">Voltar ao padrão</button><button id="mapearSai" type="button">Cancelar</button></div></section>
 
 <section id="times" hidden aria-labelledby="tTimes">
   <h2 id="tTimes" class="so">Montar os times</h2>
   <div id="ficha"><b id="fNome"></b><span id="fDom"></span><div id="fBarras"></div></div>
   <div id="lados"><div id="lado0" class="lado"></div><div id="lado1" class="lado"></div></div>
-  <div class="vai"><p id="quemEntra"></p><button id="voltarMenu" type="button">Voltar</button><button id="comecar" class="forte" type="button">Começar</button></div>
+  <div class="vai"><p id="quemEntra"></p><button id="voltarMenu" type="button">Voltar</button><button id="comecar" class="forte soDono" type="button">Começar</button></div>
 </section>
 
-<section id="pausa" class="cartaz" hidden aria-labelledby="tp"><h2 id="tp">Pausado</h2><p id="pausaTexto"></p><button id="voltar" class="forte" type="button">Continuar</button><div class="dupla"><button type="button" data-abre="camera">Câmera</button><button type="button" data-abre="sons">Som</button></div><button type="button" data-abre="aparelhos">Trocar teclado e controle</button><button id="ajudar" type="button">Desligar ajuda na tela</button><button id="reiniciar" type="button">Recomeçar</button><button id="sair" type="button">Sair da partida</button></section>
+<section id="pausa" class="cartaz" hidden aria-labelledby="tp"><h2 id="tp">Pausado</h2><p id="pausaTexto"></p><button id="voltar" class="forte" type="button">Continuar</button><div class="dupla"><button type="button" data-abre="camera">Câmera</button><button type="button" data-abre="sons">Som</button></div><button type="button" data-abre="aparelhos" class="soDono">Trocar teclado e controle</button><div class="dupla"><button id="verReplay" type="button">Ver replay</button><button id="autoReplay" type="button"></button></div><button class="tema" type="button"></button><button id="ajudar" type="button">Desligar ajuda na tela</button><button id="reiniciar" class="soDono" type="button">Recomeçar</button><button id="sair" type="button">Sair da partida</button></section>
 <section id="camera" class="cartaz canto" hidden aria-labelledby="tCam"><h2 id="tCam">Câmera</h2>
   <div class="ajuste"><label for="eixo">Eixo</label><output id="eixoV" for="eixo"></output><input id="eixo" type="range" min="-180" max="180" step="15"></div>
   <div class="ajuste"><label for="incl">Inclinação</label><output id="inclV" for="incl"></output><input id="incl" type="range" min="28" max="86" step="2"></div>
@@ -78,8 +95,8 @@
   <div class="ajuste"><label for="musica">Música</label><output id="musicaV" for="musica"></output><input id="musica" type="range" min="0" max="100" step="5"><button id="comMusica" type="button" aria-label="Música"></button></div>
   <div class="dupla"><button id="tudo" type="button"></button><button class="forte" type="button" data-volta>Pronto</button></div></section>
 <section id="aparelhos" class="cartaz" hidden aria-labelledby="tAp"><h2 id="tAp">Controles</h2><p>Escolha com o que cada um joga.</p><div id="aparelhosL"></div><p id="aparelhosN" class="miudo" aria-live="polite"></p><button class="forte" type="button" data-volta>Pronto</button></section>
-<section id="intervalo" class="cartaz" hidden aria-labelledby="tInt"><h2 id="tInt">Intervalo</h2><div id="intPlacar" class="placarao"></div><p>Agora os times trocam de lado.</p><button id="segundo" class="forte" type="button">Segundo tempo</button></section>
-<section id="fim" class="cartaz" hidden aria-labelledby="fimTitulo"><h2 id="fimTitulo"></h2><div id="fimPlacar" class="placarao"></div><p id="fimTexto"></p><div id="fimTabela"></div><button id="deNovo" class="forte" type="button">Revanche</button><button id="trocar" type="button">Mudar os times</button><button id="fimMenu" type="button">Mapa e bola</button></section>
+<section id="intervalo" class="cartaz" hidden aria-labelledby="tInt"><h2 id="tInt">Intervalo</h2><div id="intPlacar" class="placarao"></div><p>Agora os times trocam de lado.</p><button id="segundo" class="forte soDono" type="button">Segundo tempo</button><p class="soVisita">Esperando quem criou a sala.</p></section>
+<section id="fim" class="cartaz" hidden aria-labelledby="fimTitulo"><h2 id="fimTitulo"></h2><div id="fimPlacar" class="placarao"></div><p id="fimTexto"></p><p id="fimMoedas"><em class="moedas grande"><svg class="moeda" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c9860f"/><circle cx="12" cy="11" r="10" fill="#ffc93c"/><path d="M12 5l1.8 3.8 4.2.5-3.1 2.8.8 4.1L12 14.200l-3.700 2 .8-4.100L6 9.300l4.200-.5z" fill="#c9860f"/></svg><b></b></em><span></span></p><div id="fimTabela"></div><button id="deNovo" class="forte soDono" type="button">Revanche</button><div class="dupla soDono"><button id="trocar" type="button">Mudar os times</button><button id="fimMenu" type="button">Ajustes</button></div><button type="button" data-abre="loja">Ir para a loja</button><p class="soVisita">Esperando quem criou a sala.</p><button id="saiSala" class="soVisita" type="button">Sair da sala</button></section>
 <noscript><p>Ative o JavaScript do navegador para jogar.</p></noscript>
 <script type="module">
 const vai = p => { document.getElementById('cargaBarra').style.transform = `scaleX(${p})`; document.getElementById('cargaBola').style.transform = `translateX(${p * 100}%)`; };
