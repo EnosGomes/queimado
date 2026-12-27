@@ -44,6 +44,7 @@ Nos menus, o botão de pular confirma e o de abaixar volta. Controle genérico c
 - `js/sala.js`: configuração da partida em JSON
 - `js/rede.js` e `controle.html`: conexão entre aparelhos e o controle do celular
 - `js/controles.js`: controles, teclado, mouse e toque
+- `js/replay.js`: gravar o vídeo do replay e guardar jogadas no navegador. A fita, a câmera e os botões do reprodutor ficam em `js/jogo.js`
 - `js/som.js` e `js/musica.js`: efeitos e música, tocados na hora, sem arquivos de áudio
 - `js/mapas/`: um arquivo por mapa; novos mapas entram na lista de `js/cenario.js`
 
@@ -56,3 +57,17 @@ Bibliotecas incluídas em `js/lib`, todas com licença MIT: three.js 0.160, Peer
 - Com 2, 3 ou 4 jogadores no mesmo aparelho, escolha "Tela dividida" em "Como cada um vai jogar?" ou no menu de pausa. Com 3, o quarto canto mostra a quadra toda.
 - Cada jogador tem a própria câmera. O botão de câmera ao lado do pausar abre o painel: Perto, Padrão, Longe e Aérea, com distância, giro e inclinação. Tudo fica guardado no aparelho.
 - Atalho de zoom: V (teclado WASD), B (teclado setas) ou Select (controle).
+
+## Replay
+
+- No ponto, a jogada passa sozinha em câmera lenta. Dá para desligar na pausa.
+- **Ver replay**, na pausa, mostra as últimas 5 queimadas. No fim da partida há **Rever a última jogada**. Quem está de visita em uma sala online só abre no fim.
+- No reprodutor: linha do tempo, voltar e avançar (um toque anda 1 segundo, segurar passa sem parar e, pausado, anda um quadro), 0,25x, 0,5x, 1x e 2x. Arrastar a cena gira a câmera; a rodinha ou dois dedos aproximam.
+
+| | Tocar | Voltar e avançar | Velocidade | Do começo | Sair |
+|---|---|---|---|---|---|
+| Teclado | Espaço | ← → | ↑ ↓ | Home | Esc |
+| Controle | A no botão | LB e RB | LT e RT | Y | B |
+
+- **Salvar vídeo** grava a jogada em tempo real, com som, em MP4 ou WebM, conforme o navegador. Em 1x sai com a câmera lenta de sempre; nas outras, na velocidade escolhida.
+- **Guardar no jogo** põe a jogada em **Meus replays**, no menu inicial: até 20, só naquele navegador. Se o formato das fotos mudar, some 1 em `FORMATO`, em `js/replay.js`.

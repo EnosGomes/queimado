@@ -1,9 +1,11 @@
 /* SOM: tudo feito na hora, sem arquivos. pan de -1 (esquerda) a 1 (direita). */
 import { musica } from './musica.js';
-let ac, saida, trilha, ruido, amb = null, cfg = { efeitos: 80, musica: 50, comEfeitos: true, comMusica: true };
+let ac, geral, saida, trilha, ruido, amb = null, cfg = { efeitos: 80, musica: 50, comEfeitos: true, comMusica: true };
 const vE = () => cfg.comEfeitos ? (cfg.efeitos / 100) ** 1.5 * .98 : 0, vM = () => cfg.comMusica ? (cfg.musica / 100) ** 1.5 * .9 : 0;
 export const som = {
-  liga() { if (ac) { if (!document.hidden) ac.resume?.(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); const fim = ac.createDynamicsCompressor(); fim.connect(ac.destination); saida = ac.createGain(); trilha = ac.createGain(); saida.gain.value = vE(); trilha.gain.value = vM(); saida.connect(fim); trilha.connect(fim); ruido = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = ruido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; musica.comeca(ac, trilha, ruido); document.addEventListener('visibilitychange', () => { document.hidden ? ac.suspend() : ac.resume(); }); } catch { ac = null; } },
+  liga() { if (ac) { if (!document.hidden) ac.resume?.(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); const fim = geral = ac.createDynamicsCompressor(); fim.connect(ac.destination); saida = ac.createGain(); trilha = ac.createGain(); saida.gain.value = vE(); trilha.gain.value = vM(); saida.connect(fim); trilha.connect(fim); ruido = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = ruido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; musica.comeca(ac, trilha, ruido); document.addEventListener('visibilitychange', () => { document.hidden ? ac.suspend() : ac.resume(); }); } catch { ac = null; } },
+  /* para gravar o vídeo do replay: tudo que sai na caixa de som */
+  gravacao() { return ac?.state === 'running' ? { ctx: ac, saida: geral } : null; },
   /* efeitos e música têm volume e chave próprios */
   ajusta(c) { cfg = c; if (!ac) return; saida.gain.setTargetAtTime(vE(), ac.currentTime, .03); trilha.gain.setTargetAtTime(vM(), ac.currentTime, .03); },
   pressa(v) { musica.pressa(v); },
